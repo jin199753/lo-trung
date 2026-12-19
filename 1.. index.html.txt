@@ -1,0 +1,2768 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học tiếng Trung cùng cô Kim Trang</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg-pastel: #ecfdf5;
+      --bg-card: #ffffff;
+      --accent-green: #10b981;
+      --accent-dark: #065f46;
+      --accent-soft: #d1fae5;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 45%, #e6fffa 100%);
+      color: #134e4a;
+      min-height: 100vh;
+    }
+    .hanzi {
+      font-family: 'Noto Sans SC', 'Inter', sans-serif;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #ecfdf5; }
+    ::-webkit-scrollbar-thumb { background: #6ee7b7; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #10b981; }
+
+    /* 3D Flip Card */
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    /* Panda subtle bounce */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .float-soft { animation: floatSoft 3s ease-in-out infinite; }
+
+    /* Toast slide */
+    @keyframes slideIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .toast-anim { animation: slideIn 0.25s ease-out; }
+
+    /* Animated Panda Runner SVG */
+    @keyframes pandaLegL {
+      0%, 100% { transform: rotate(-22deg); }
+      50% { transform: rotate(22deg); }
+    }
+    @keyframes pandaLegR {
+      0%, 100% { transform: rotate(22deg); }
+      50% { transform: rotate(-22deg); }
+    }
+    @keyframes pandaBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .panda-run-body { animation: pandaBob 0.45s ease-in-out infinite; }
+    .panda-leg-l { transform-origin: 42px 86px; animation: pandaLegL 0.45s ease-in-out infinite; }
+    .panda-leg-r { transform-origin: 68px 86px; animation: pandaLegR 0.45s ease-in-out infinite; }
+    .panda-arm-l { transform-origin: 30px 66px; animation: pandaLegR 0.45s ease-in-out infinite; }
+    .panda-arm-r { transform-origin: 80px 66px; animation: pandaLegL 0.45s ease-in-out infinite; }
+
+    /* Game button style */
+    .btn-game {
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 0 rgba(6, 95, 70, 0.22);
+    }
+    .btn-game:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(6, 95, 70, 0.22);
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+  <!-- Main App Container -->
+  <div id="app" class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-20">
+    <!-- Top Header & Student Profile Bar -->
+    <header class="bg-white/90 backdrop-blur-md border border-emerald-200 rounded-3xl shadow-lg shadow-emerald-100/70 p-4 sm:p-5 mb-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Brand -->
+        <div class="flex items-center gap-3.5">
+          <div id="headerPandaLogo" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-100 to-teal-100 border-2 border-emerald-300 flex items-center justify-center shadow-inner float-soft shrink-0 overflow-hidden p-1">
+            <!-- Unified SVG Panda injected by JS -->
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-xl sm:text-2xl font-black text-emerald-900 tracking-tight">
+                Học tiếng Trung cùng cô Kim Trang
+              </h1>
+              <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200">
+                Lộ 1 • Lộ 2 • Lộ 3
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-emerald-700/80 font-medium mt-0.5">
+              Giáo trình chuẩn cô Kim Trang • Phát âm, Từ vựng, Hội thoại, Flashcard 3D & 4 Mini-Games
+            </p>
+          </div>
+        </div>
+
+        <!-- Student Profile Stats -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <!-- Name & Rename -->
+          <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 rounded-2xl px-3 py-1.5">
+            <div id="profilePandaAvatar" class="w-9 h-9 rounded-full bg-white border border-emerald-200 flex items-center justify-center overflow-hidden shrink-0"></div>
+            <div class="leading-tight">
+              <div class="text-[11px] uppercase tracking-wider font-bold text-emerald-600">Học viên</div>
+              <div class="flex items-center gap-1.5">
+                <span id="studentNameDisplay" class="font-extrabold text-emerald-950 text-sm">Bạn nhỏ Panda</span>
+                <button onclick="openRenameModal()" class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-white border border-emerald-300 text-emerald-700 hover:bg-emerald-100 transition" title="Đổi tên học viên">
+                  Đổi tên
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daily Streak -->
+          <div class="flex items-center gap-2 bg-amber-50 border border-amber-200 rounded-2xl px-3 py-2">
+            <span class="text-lg">🔥</span>
+            <div class="leading-tight">
+              <div class="text-[11px] uppercase tracking-wider font-bold text-amber-600">Chuỗi ngày</div>
+              <div class="font-extrabold text-amber-900 text-sm"><span id="streakDisplay">1</span> ngày</div>
+            </div>
+          </div>
+
+          <!-- Stars -->
+          <div class="flex items-center gap-2 bg-yellow-50 border border-yellow-200 rounded-2xl px-3 py-2">
+            <span class="text-lg">⭐</span>
+            <div class="leading-tight">
+              <div class="text-[11px] uppercase tracking-wider font-bold text-yellow-700">Sao thưởng</div>
+              <div class="font-extrabold text-yellow-900 text-sm"><span id="starsDisplay">0</span> sao</div>
+            </div>
+          </div>
+
+          <!-- Rank Badge -->
+          <div class="flex items-center gap-2 bg-teal-50 border border-teal-200 rounded-2xl px-3 py-2">
+            <span class="text-lg" id="rankEmoji">🌱</span>
+            <div class="leading-tight">
+              <div class="text-[11px] uppercase tracking-wider font-bold text-teal-600">Hạng</div>
+              <div id="rankDisplay" class="font-extrabold text-teal-900 text-sm">Mầm Non</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Tabs -->
+      <nav class="mt-5 pt-4 border-t border-emerald-100 flex flex-wrap gap-2">
+        <button data-tab="lo1" onclick="switchTab('lo1')" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-sm transition cursor-pointer">
+          📙 Sách Lộ 1 (25 bài)
+        </button>
+        <button data-tab="lo2" onclick="switchTab('lo2')" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-sm transition cursor-pointer">
+          📘 Sách Lộ 2 (20 bài)
+        </button>
+        <button data-tab="lo3" onclick="switchTab('lo3')" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-sm transition cursor-pointer">
+          📗 Sách Lộ 3 (20 bài)
+        </button>
+        <button data-tab="flashcards" onclick="switchTab('flashcards')" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-sm transition cursor-pointer">
+          🗂️ Flashcard 3D
+        </button>
+        <button data-tab="games" onclick="switchTab('games')" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-sm transition cursor-pointer">
+          🎮 4 Mini-Games
+        </button>
+      </nav>
+    </header>
+
+    <!-- Dynamic Main Content Area -->
+    <main id="mainContent" class="min-h-[60vh]">
+      <!-- Rendered via JavaScript -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-10 text-center text-xs text-emerald-800/70 font-medium">
+      <p>🐼 Học tiếng Trung cùng cô Kim Trang • Tiến độ học tập tự động lưu trên trình duyệt của bạn (localStorage).</p>
+    </footer>
+  </div>
+
+  <!-- Rename Modal -->
+  <div id="renameModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-emerald-950/40 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl border-2 border-emerald-200 shadow-2xl w-full max-w-md p-6">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-extrabold text-emerald-900">🐼 Đổi tên học viên</h3>
+        <button onclick="closeRenameModal()" class="w-8 h-8 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold">✕</button>
+      </div>
+      <p class="text-sm text-emerald-700 mb-4">Nhập tên hoặc biệt danh của bạn để cô Kim Trang và Panda lưu tiến độ học tập nhé!</p>
+      <input id="renameInput" type="text" maxlength="28" placeholder="Ví dụ: Minh Anh, Bảo Nam..." class="w-full px-4 py-3 rounded-2xl border-2 border-emerald-200 focus:border-emerald-500 focus:outline-none font-semibold text-emerald-950 mb-4" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closeRenameModal()" class="px-4 py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm">Hủy</button>
+        <button onclick="saveStudentName()" class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm btn-game">Lưu tên</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs"></div>
+
+  <script>
+    // =========================================================================
+    // 1. UNIFIED CUTE SVG PANDA MASCOT
+    // =========================================================================
+    function getPandaSVG({ size = 56, animated = false, className = '' } = {}) {
+      return `
+        <svg viewBox="0 0 110 110" width="${size}" height="${size}" class="${className}" xmlns="http://www.w3.org/2000/svg" aria-label="Panda Mascot">
+          <g class="${animated ? 'panda-run-body' : ''}">
+            <circle cx="30" cy="24" r="12" fill="#1f2937"/>
+            <circle cx="80" cy="24" r="12" fill="#1f2937"/>
+            <circle cx="30" cy="24" r="6" fill="#374151"/>
+            <circle cx="80" cy="24" r="6" fill="#374151"/>
+            <ellipse cx="42" cy="88" rx="9" ry="11" fill="#1f2937" class="${animated ? 'panda-leg-l' : ''}"/>
+            <ellipse cx="68" cy="88" rx="9" ry="11" fill="#1f2937" class="${animated ? 'panda-leg-r' : ''}"/>
+            <ellipse cx="55" cy="72" rx="26" ry="22" fill="#ffffff" stroke="#d1fae5" stroke-width="2.5"/>
+            <ellipse cx="29" cy="70" rx="8" ry="12" transform="rotate(18 29 70)" fill="#1f2937" class="${animated ? 'panda-arm-l' : ''}"/>
+            <ellipse cx="81" cy="70" rx="8" ry="12" transform="rotate(-18 81 70)" fill="#1f2937" class="${animated ? 'panda-arm-r' : ''}"/>
+            <path d="M36 58 Q55 66 74 58 L72 65 Q55 72 38 65 Z" fill="#34d399"/>
+            <path d="M64 63 L72 78 L63 76 Z" fill="#10b981"/>
+            <ellipse cx="55" cy="40" rx="31" ry="25" fill="#ffffff" stroke="#d1fae5" stroke-width="2.5"/>
+            <ellipse cx="41" cy="39" rx="9.5" ry="7.5" transform="rotate(-16 41 39)" fill="#1f2937"/>
+            <ellipse cx="69" cy="39" rx="9.5" ry="7.5" transform="rotate(16 69 39)" fill="#1f2937"/>
+            <circle cx="42" cy="39" r="3.6" fill="#111827"/>
+            <circle cx="40.8" cy="37.6" r="1.6" fill="#ffffff"/>
+            <circle cx="68" cy="39" r="3.6" fill="#111827"/>
+            <circle cx="66.8" cy="37.6" r="1.6" fill="#ffffff"/>
+            <ellipse cx="32" cy="47" rx="5.5" ry="3.2" fill="#fda4af" opacity="0.7"/>
+            <ellipse cx="78" cy="47" rx="5.5" ry="3.2" fill="#fda4af" opacity="0.7"/>
+            <path d="M51 45 Q55 43 59 45 Q55 49 51 45 Z" fill="#1f2937"/>
+            <path d="M49 49.5 Q52.5 53 55 49.5 Q57.5 53 61 49.5" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/>
+            <path d="M74 16 Q84 7 92 14 Q83 20 74 16 Z" fill="#10b981"/>
+            <path d="M74 16 Q80 12 87 13" stroke="#065f46" stroke-width="1" fill="none"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 1B. PRONUNCIATION GUIDE DATA (THANH MẪU, VẬN MẪU, THANH ĐIỆU)
+    // =========================================================================
+    const INITIALS_DATA = [
+      { py: 'b', group: 'Âm môi (b,p,m,f)', tip: 'Hai môi khép lại rồi mở nhẹ, KHÔNG bật hơi (gần như "p" tiếng Việt nhẹ).', ex: '爸爸', exPy: 'bàba', exM: 'bố', icon: '👨' },
+      { py: 'p', group: 'Âm môi (b,p,m,f)', tip: 'Hai môi khép lại rồi BẬT HƠI MẠNH ra ngoài.', ex: '外婆', exPy: 'wàipó', exM: 'bà ngoại', icon: '👵' },
+      { py: 'm', group: 'Âm môi (b,p,m,f)', tip: 'Khép môi, đẩy hơi qua mũi giống chữ "m" tiếng Việt.', ex: '妈妈', exPy: 'māma', exM: 'mẹ', icon: '👩' },
+      { py: 'f', group: 'Âm môi (b,p,m,f)', tip: 'Răng trên chạm môi dưới, thổi hơi nhẹ giống chữ "ph" tiếng Việt.', ex: '非常好', exPy: 'fēichánghǎo', exM: 'rất tốt', icon: '👍' },
+      { py: 'd', group: 'Âm đầu lưỡi (d,t,n,l)', tip: 'Đầu lưỡi chạm nướu trên, KHÔNG bật hơi (giống chữ "t" tiếng Việt).', ex: '对', exPy: 'duì', exM: 'đúng', icon: '✅' },
+      { py: 't', group: 'Âm đầu lưỡi (d,t,n,l)', tip: 'Đầu lưỡi chạm nướu trên rồi BẬT HƠI MẠNH (giống "th" tiếng Việt).', ex: '兔子', exPy: 'tùzi', exM: 'con thỏ', icon: '🐰' },
+      { py: 'n', group: 'Âm đầu lưỡi (d,t,n,l)', tip: 'Đầu lưỡi chạm nướu trên, đẩy hơi qua mũi giống "n" tiếng Việt.', ex: '牛', exPy: 'niú', exM: 'con trâu', icon: '🐮' },
+      { py: 'l', group: 'Âm đầu lưỡi (d,t,n,l)', tip: 'Đầu lưỡi chạm nướu trên, hơi thoát ra hai bên lưỡi như "l" tiếng Việt.', ex: '蓝', exPy: 'lán', exM: 'xanh da trời', icon: '🔵' },
+      { py: 'g', group: 'Âm cuống lưỡi (g,k,h)', tip: 'Gốc lưỡi nâng chạm vòm mềm, KHÔNG bật hơi (giống "c/k" tiếng Việt).', ex: '哥哥', exPy: 'gēge', exM: 'anh trai', icon: '👦' },
+      { py: 'k', group: 'Âm cuống lưỡi (g,k,h)', tip: 'Gốc lưỡi nâng chạm vòm mềm rồi BẬT HƠI MẠNH (như "kh" bật hơi).', ex: '渴', exPy: 'kě', exM: 'khát', icon: '💧' },
+      { py: 'h', group: 'Âm cuống lưỡi (g,k,h)', tip: 'Xát nhẹ cuống lưỡi, đọc giữa "h" và "kh" tiếng Việt.', ex: '喝', exPy: 'hē', exM: 'uống', icon: '🍵' },
+      { py: 'j', group: 'Âm mặt lưỡi (j,q,x)', tip: 'Mặt lưỡi áp vòm cứng, kéo khóe miệng nhẹ, KHÔNG bật hơi (chỉ đi với i, ü).', ex: '家', exPy: 'jiā', exM: 'nhà', icon: '🏠' },
+      { py: 'q', group: 'Âm mặt lưỡi (j,q,x)', tip: 'Giống vị trí "j" nhưng BẬT HƠI MẠNH (giống "ch" bật hơi nhẹ).', ex: '钱', exPy: 'qián', exM: 'tiền', icon: '💰' },
+      { py: 'x', group: 'Âm mặt lưỡi (j,q,x)', tip: 'Mặt lưỡi gần vòm cứng, xát hơi nhẹ giống "x" cười tươi.', ex: '喜欢', exPy: 'xǐhuan', exM: 'thích', icon: '💖' },
+      { py: 'z', group: 'Âm đầu lưỡi thẳng (z,c,s)', tip: 'Đầu lưỡi thẳng sau răng cửa, KHÔNG bật hơi (giống "ts/ch" nhẹ).', ex: '孩子', exPy: 'háizi', exM: 'trẻ con', icon: '🧒' },
+      { py: 'c', group: 'Âm đầu lưỡi thẳng (z,c,s)', tip: 'Vị trí như "z" nhưng BẬT HƠI MẠNH qua kẽ răng.', ex: '菜', exPy: 'cài', exM: 'thức ăn', icon: '🥬' },
+      { py: 's', group: 'Âm đầu lưỡi thẳng (z,c,s)', tip: 'Đầu lưỡi thẳng sau răng, xát hơi nhẹ như "x" tiếng Việt.', ex: '伞', exPy: 'sǎn', exM: 'cái ô', icon: '☂️' },
+      { py: 'zh', group: 'Âm uốn lưỡi (zh,ch,sh,r)', tip: 'Uốn cong đầu lưỡi lên ngạc cứng, KHÔNG bật hơi (như "tr" nặng).', ex: '猪', exPy: 'zhū', exM: 'con heo', icon: '🐷' },
+      { py: 'ch', group: 'Âm uốn lưỡi (zh,ch,sh,r)', tip: 'Uốn cong đầu lưỡi như "zh" nhưng BẬT HƠI MẠNH.', ex: '车', exPy: 'chē', exM: 'xe', icon: '🚗' },
+      { py: 'sh', group: 'Âm uốn lưỡi (zh,ch,sh,r)', tip: 'Uốn cong đầu lưỡi, xát hơi nhẹ như "s" nặng tiếng Việt.', ex: '十', exPy: 'shí', exM: 'số 10', icon: '🔟' },
+      { py: 'r', group: 'Âm uốn lưỡi (zh,ch,sh,r)', tip: 'Uốn cong đầu lưỡi, rung nhẹ dây thanh như "r" nhẹ không rung mạnh.', ex: '日', exPy: 'rì', exM: 'mặt trời', icon: '☀️' }
+    ];
+
+    const FINALS_DATA = [
+      { py: 'a', kind: 'Đơn', mouth: 'open', tip: 'Mở rộng miệng tự nhiên như "a" tiếng Việt.', ex: '哈哈', exPy: 'hāhā', exM: 'haha' },
+      { py: 'o', kind: 'Đơn', mouth: 'round', tip: 'Tròn môi vừa, đọc gần giống "ô" hơi mở.', ex: '我', exPy: 'wǒ', exM: 'tôi' },
+      { py: 'e', kind: 'Đơn', mouth: 'mid', tip: 'Miệng mở vừa, môi không tròn, đọc giữa "ơ" và "ưa".', ex: '渴', exPy: 'kě', exM: 'khát' },
+      { py: 'i', kind: 'Đơn', mouth: 'smile', tip: 'Kéo nhẹ khóe miệng sang hai bên như "i" tiếng Việt.', ex: '你', exPy: 'nǐ', exM: 'bạn' },
+      { py: 'u', kind: 'Đơn', mouth: 'tight', tip: 'Chu tròn môi nhỏ, đẩy hơi ra như "u" tiếng Việt.', ex: '五', exPy: 'wǔ', exM: 'số 5' },
+      { py: 'ü', kind: 'Đơn', mouth: 'kiss', tip: 'Chu môi tròn như đọc "u" nhưng trong miệng lại phát âm "i".', ex: '女', exPy: 'nǚ', exM: 'nữ, con gái' },
+      { py: 'ai', kind: 'Kép', mouth: 'open', tip: 'Lướt nhanh từ "a" sang "i" như "ai" tiếng Việt.', ex: '买', exPy: 'mǎi', exM: 'mua' },
+      { py: 'ei', kind: 'Kép', mouth: 'smile', tip: 'Lướt từ "ê" sang "i" như "ây/êy".', ex: '美', exPy: 'měi', exM: 'đẹp' },
+      { py: 'ao', kind: 'Kép', mouth: 'round', tip: 'Đọc từ "a" kéo tròn sang "o/u" như "ao".', ex: '好', exPy: 'hǎo', exM: 'tốt, đẹp' },
+      { py: 'ou', kind: 'Kép', mouth: 'tight', tip: 'Đọc từ "ô" lướt sang "u" như "âu/ôu".', ex: '猴子', exPy: 'hóuzi', exM: 'con khỉ' },
+      { py: 'an', kind: 'Mũi', mouth: 'open', tip: 'Mũi trước: "a" + "n" (đầu lưỡi chạm nướu).', ex: '蓝', exPy: 'lán', exM: 'xanh da trời' },
+      { py: 'en', kind: 'Mũi', mouth: 'mid', tip: 'Mũi trước: "ơ" + "n" (đọc nhẹ như "ân").', ex: '门', exPy: 'mén', exM: 'cửa' },
+      { py: 'ang', kind: 'Mũi', mouth: 'open', tip: 'Mũi sau: mở rộng miệng đọc "a" + "ng".', ex: '脏', exPy: 'zāng', exM: 'bẩn' },
+      { py: 'eng', kind: 'Mũi', mouth: 'mid', tip: 'Mũi sau: "ơ" + "ng" (đọc như "âng").', ex: '冷', exPy: 'lěng', exM: 'lạnh' },
+      { py: 'ong', kind: 'Mũi', mouth: 'round', tip: 'Mũi sau tròn môi, đọc gần như "ung".', ex: '红', exPy: 'hóng', exM: 'màu đỏ' },
+      { py: 'er', kind: 'Đặc biệt', mouth: 'mid', tip: 'Đọc "ơ" đồng thời uốn cong đầu lưỡi lên trên.', ex: '二', exPy: 'èr', exM: 'số 2' },
+      { py: 'ia', kind: 'Kép', mouth: 'smile', tip: 'Lướt nhanh từ "i" sang "a".', ex: '假', exPy: 'jiǎ', exM: 'giả' },
+      { py: 'ie', kind: 'Kép', mouth: 'smile', tip: 'Đọc gần như "ia/iê" nhẹ.', ex: '姐姐', exPy: 'jiějie', exM: 'chị gái' },
+      { py: 'iao', kind: 'Kép', mouth: 'round', tip: 'Lướt nhanh "i" + "a" + "o" (gieo/i-ao).', ex: '小', exPy: 'xiǎo', exM: 'nhỏ' },
+      { py: 'iu', kind: 'Kép', mouth: 'tight', tip: 'Viết tắt của "iou", đọc như "iêu/iu".', ex: '牛', exPy: 'niú', exM: 'con trâu' },
+      { py: 'ian', kind: 'Mũi', mouth: 'smile', tip: 'Đọc như "iên" nhẹ (chữ a ngả sang e).', ex: '再见', exPy: 'zàijiàn', exM: 'tạm biệt' },
+      { py: 'in', kind: 'Mũi', mouth: 'smile', tip: 'Đọc như "in" tiếng Việt.', ex: '今天', exPy: 'jīntiān', exM: 'hôm nay' },
+      { py: 'iang', kind: 'Mũi', mouth: 'open', tip: 'Đọc "i" lướt sang "ang".', ex: '北江', exPy: 'běijiāng', exM: 'Bắc Giang' },
+      { py: 'ing', kind: 'Mũi', mouth: 'smile', tip: 'Đọc "i" + "ng" (hơi giống "inh/iêng").', ex: '北京', exPy: 'běijīng', exM: 'Bắc Kinh' },
+      { py: 'iong', kind: 'Mũi', mouth: 'round', tip: 'Đọc "i" lướt sang "ung" tròn môi.', ex: '穷', exPy: 'qióng', exM: 'nghèo' },
+      { py: 'ua', kind: 'Kép', mouth: 'open', tip: 'Đọc "u" lướt sang "a" như "oa".', ex: '花', exPy: 'huā', exM: 'hoa' },
+      { py: 'uo', kind: 'Kép', mouth: 'round', tip: 'Đọc "u" lướt sang "ô" tròn môi.', ex: '苹果', exPy: 'píngguǒ', exM: 'quả táo' },
+      { py: 'uai', kind: 'Kép', mouth: 'open', tip: 'Đọc "u" + "ai" như "oai".', ex: '快', exPy: 'kuài', exM: 'nhanh' },
+      { py: 'ui', kind: 'Kép', mouth: 'tight', tip: 'Viết tắt của "uei", đọc như "uây".', ex: '回', exPy: 'huí', exM: 'về' },
+      { py: 'uan', kind: 'Mũi', mouth: 'open', tip: 'Đọc "u" + "an" như "oan".', ex: '喜欢', exPy: 'xǐhuan', exM: 'thích' },
+      { py: 'un', kind: 'Mũi', mouth: 'tight', tip: 'Viết tắt của "uen", đọc như "uân".', ex: '结婚', exPy: 'jiéhūn', exM: 'kết hôn' },
+      { py: 'uang', kind: 'Mũi', mouth: 'open', tip: 'Đọc "u" + "ang" như "oang".', ex: '黄', exPy: 'huáng', exM: 'màu vàng' },
+      { py: 'ueng', kind: 'Mũi', mouth: 'mid', tip: 'Đọc "u" + "âng".', ex: '嗡嗡', exPy: 'wēngwēng', exM: 'vo ve' },
+      { py: 'üe', kind: 'Kép', mouth: 'kiss', tip: 'Chu môi "ü" rồi lướt sang "ê".', ex: '月', exPy: 'yuè', exM: 'trăng' },
+      { py: 'üan', kind: 'Mũi', mouth: 'kiss', tip: 'Chu môi "ü" rồi lướt sang "an/en".', ex: '卷发', exPy: 'juǎnfà', exM: 'tóc xoăn' },
+      { py: 'ün', kind: 'Mũi', mouth: 'kiss', tip: 'Chu môi "ü" + "n" (đọc như "uyn").', ex: '群岛', exPy: 'qúndǎo', exM: 'quần đảo' }
+    ];
+
+    function getMouthSVG(type = 'open') {
+      const shapes = {
+        open: `<ellipse cx="28" cy="24" rx="14" ry="12" fill="#fb7185" stroke="#be123c" stroke-width="2"/><path d="M18 19 Q28 15 38 19" stroke="#fff" stroke-width="2.5" fill="none"/>`,
+        round: `<circle cx="28" cy="24" r="9.5" fill="#fb7185" stroke="#be123c" stroke-width="2"/>`,
+        tight: `<circle cx="28" cy="24" r="6" fill="#fb7185" stroke="#be123c" stroke-width="2"/>`,
+        kiss: `<circle cx="28" cy="24" r="5" fill="#f43f5e" stroke="#9f1239" stroke-width="2"/><path d="M20 24 Q28 14 36 24" stroke="#fda4af" stroke-width="1.5" fill="none"/>`,
+        smile: `<path d="M11 22 Q28 33 45 22 Q28 24 11 22 Z" fill="#fb7185" stroke="#be123c" stroke-width="2"/>`,
+        mid: `<ellipse cx="28" cy="24" rx="12" ry="7" fill="#fb7185" stroke="#be123c" stroke-width="2"/>`
+      };
+      return `<svg viewBox="0 0 56 48" class="w-12 h-10 shrink-0 rounded-xl bg-rose-50 border border-rose-200">${shapes[type] || shapes.open}</svg>`;
+    }
+
+    const TONE_VOWELS = {
+      a: ['ā', 'á', 'ǎ', 'à', 'a'],
+      o: ['ō', 'ó', 'ǒ', 'ò', 'o'],
+      e: ['ē', 'é', 'ě', 'è', 'e'],
+      i: ['ī', 'í', 'ǐ', 'ì', 'i'],
+      u: ['ū', 'ú', 'ǔ', 'ù', 'u'],
+      ü: ['ǖ', 'ǘ', 'ǚ', 'ǜ', 'ü']
+    };
+
+    let selectedToneVowel = 'a';
+    let lo1SubView = 'lessons';
+    let activeToneHighlight = 1;
+
+    // =========================================================================
+    // 2. AUDIO (Web Speech API zh-CN)
+    // =========================================================================
+    function speakChinese(text, rate = 0.85) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Trình duyệt chưa hỗ trợ phát âm zh-CN', 'warn');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'zh-CN';
+        utter.rate = rate;
+        utter.pitch = 1.0;
+        const voices = window.speechSynthesis.getVoices();
+        const zhVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('zh'));
+        if (zhVoice) utter.voice = zhVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast('Không thể phát âm lúc này', 'warn');
+      }
+    }
+
+    // =========================================================================
+    // 2B. TOAST NOTIFICATION
+    // =========================================================================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const div = document.createElement('div');
+      const colors = type === 'warn'
+        ? 'bg-amber-50 border-amber-300 text-amber-900'
+        : type === 'error'
+          ? 'bg-rose-50 border-rose-300 text-rose-900'
+          : 'bg-emerald-600 border-emerald-700 text-white';
+      div.className = `toast-anim px-4 py-3 rounded-2xl border shadow-lg text-sm font-bold flex items-center gap-2 ${colors}`;
+      div.innerHTML = `<span>${type === 'warn' ? '⚠️' : type === 'error' ? '❌' : '✨'}</span><span>${message}</span>`;
+      container.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        div.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => div.remove(), 300);
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 3. CURRICULUM DATA: SÁCH LỘ 1 (25 BÀI), LỘ 2 (20 BÀI), LỘ 3 (20 BÀI)
+    // =========================================================================
+    const LO1_LESSONS = [
+      {
+        id: 'lo1-1', num: 1, title: 'Bài 1 (第一课): Phát âm – Nhóm b, p, m, f & vận mẫu đơn a, o, e, i, u, ü & kép ai, ei, ao, ou & 4 Thanh điệu',
+        vocab: [
+          { h: '爸爸', p: 'bàba', m: 'Bố' },
+          { h: '妈妈', p: 'māma', m: 'Mẹ' },
+          { h: '外婆', p: 'wàipó', m: 'Bà ngoại' },
+          { h: '非常好', p: 'fēichánghǎo', m: 'Rất tốt' },
+          { h: '哈哈', p: 'hāhā', m: 'Haha' },
+          { h: '我', p: 'wǒ', m: 'Tôi' },
+          { h: '渴', p: 'kě', m: 'Khát' },
+          { h: '你', p: 'nǐ', m: 'Bạn' },
+          { h: '五', p: 'wǔ', m: 'Số 5' },
+          { h: '女', p: 'nǚ', m: 'Nữ, con gái' },
+          { h: '买', p: 'mǎi', m: 'Mua' },
+          { h: '好', p: 'hǎo', m: 'Tốt, đẹp' },
+          { h: '美', p: 'měi', m: 'Đẹp' },
+          { h: '猴子', p: 'hóuzi', m: 'Con khỉ' }
+        ],
+        grammar: [
+          'Cấu tạo một âm tiết tiếng Hán: Thanh mẫu (phụ âm đầu) + Vận mẫu (vần) + Thanh điệu (dấu).',
+          'Chữ Phồn thể (媽媽) có nhiều nét hơn, còn chữ Giản thể (妈妈) được rút gọn và phổ biến tại Trung Quốc Đại lục.',
+          '4 thanh điệu cơ bản: Thanh 1 (ā – ngang cao), Thanh 2 (á – đi lên), Thanh 3 (ǎ – xuống rồi lên), Thanh 4 (à – dứt khoát đi xuống).',
+          'Nhóm âm môi b, p, m, f: "p" bật hơi mạnh hơn "b".'
+        ],
+        dialogue: [
+          { sp: 'A', h: '爸爸，妈妈，好！', p: 'Bàba, māma, hǎo!', m: 'Con chào bố, mẹ ạ!' },
+          { sp: 'B', h: '你好！非常好！', p: 'Nǐ hǎo! Fēicháng hǎo!', m: 'Chào con! Rất tốt!' },
+          { sp: 'A', h: '外婆好吗？', p: 'Wàipó hǎo ma?', m: 'Bà ngoại có khỏe không ạ?' },
+          { sp: 'B', h: '哈哈，外婆很好！', p: 'Hāhā, wàipó hěn hǎo!', m: 'Haha, bà ngoại rất khỏe!' }
+        ]
+      },
+      {
+        id: 'lo1-2', num: 2, title: 'Bài 2 (第二课): Phát âm – Nhóm d, t, n, l & vận mẫu an, en, ang, eng, ong',
+        vocab: [
+          { h: '对', p: 'duì', m: 'Đúng' },
+          { h: '牛', p: 'niú', m: 'Con trâu, bò' },
+          { h: '兔子', p: 'tùzi', m: 'Con thỏ' },
+          { h: '蓝', p: 'lán', m: 'Màu xanh da trời' },
+          { h: '难', p: 'nán', m: 'Khó' },
+          { h: '门', p: 'mén', m: 'Cửa' },
+          { h: '脏', p: 'zāng', m: 'Bẩn' },
+          { h: '冷', p: 'lěng', m: 'Lạnh' },
+          { h: '红', p: 'hóng', m: 'Màu đỏ' }
+        ],
+        grammar: [
+          'Nhóm đầu lưỡi d, t, n, l: "t" bật hơi mạnh hơn "d".',
+          'Phân biệt vận mẫu mũi trước (an, en) và mũi sau (ang, eng, ong).',
+          'Âm "ong" đọc hơi tròn môi (giống "ung" nhẹ).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '这是兔子吗？', p: 'Zhè shì tùzi ma?', m: 'Đây là con thỏ phải không?' },
+          { sp: 'B', h: '对，是兔子！', p: 'Duì, shì tùzi!', m: 'Đúng, là con thỏ!' },
+          { sp: 'A', h: '门是蓝色的。', p: 'Mén shì lánsè de.', m: 'Cánh cửa màu xanh da trời.' }
+        ]
+      },
+      {
+        id: 'lo1-3', num: 3, title: 'Bài 3 (第三课): Phát âm – Nhóm g, k, h & j, q, x',
+        vocab: [
+          { h: '哥哥', p: 'gēge', m: 'Anh trai' },
+          { h: '狗', p: 'gǒu', m: 'Con chó' },
+          { h: '高', p: 'gāo', m: 'Cao' },
+          { h: '渴', p: 'kě', m: 'Khát' },
+          { h: '快', p: 'kuài', m: 'Nhanh' },
+          { h: '看', p: 'kàn', m: 'Nhìn' },
+          { h: '喝', p: 'hē', m: 'Uống' },
+          { h: '红', p: 'hóng', m: 'Màu đỏ' },
+          { h: '好', p: 'hǎo', m: 'Tốt' },
+          { h: '家', p: 'jiā', m: 'Nhà' },
+          { h: '加油', p: 'jiāyóu', m: 'Cố lên' },
+          { h: '小鸡', p: 'xiǎo jī', m: 'Gà con' },
+          { h: '钱', p: 'qián', m: 'Tiền' },
+          { h: '去', p: 'qù', m: 'Đi' },
+          { h: '请', p: 'qǐng', m: 'Mời' },
+          { h: '喜欢', p: 'xǐhuan', m: 'Thích' },
+          { h: '笑', p: 'xiào', m: 'Cười' },
+          { h: '熊', p: 'xióng', m: 'Con gấu' }
+        ],
+        grammar: [
+          'Nhóm cuống lưỡi g, k, h: "k" bật hơi mạnh hơn "g"; "h" đọc nhẹ giữa "h" và "kh".',
+          'Nhóm mặt lưỡi j, q, x: chỉ đi với vận mẫu bắt đầu bằng i hoặc ü. Khi đi với ü thì bỏ 2 dấu chấm trên đầu (ju, qu, xu).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '哥哥喜欢小鸡吗？', p: 'Gēge xǐhuan xiǎo jī ma?', m: 'Anh trai có thích gà con không?' },
+          { sp: 'B', h: '喜欢！哥哥也喜欢熊。', p: 'Xǐhuan! Gēge yě xǐhuan xióng.', m: 'Thích! Anh trai cũng thích gấu.' },
+          { sp: 'A', h: '加油！我们去喝水吧。', p: 'Jiāyóu! Wǒmen qù hē shuǐ ba.', m: 'Cố lên! Chúng ta đi uống nước nhé.' }
+        ]
+      },
+      {
+        id: 'lo1-4', num: 4, title: 'Bài 4 (第四课): Phát âm – Vận mẫu ia, ie, iao, iu, ian, in, iang, ing, iong & ü, üe, üan, ün',
+        vocab: [
+          { h: '假', p: 'jiǎ', m: 'Giả' },
+          { h: '姐姐', p: 'jiějie', m: 'Chị gái' },
+          { h: '小', p: 'xiǎo', m: 'Nhỏ' },
+          { h: '牛', p: 'niú', m: 'Trâu, bò' },
+          { h: '再见', p: 'zàijiàn', m: 'Tạm biệt' },
+          { h: '今天', p: 'jīntiān', m: 'Hôm nay' },
+          { h: '北江', p: 'běijiāng', m: 'Bắc Giang' },
+          { h: '北京', p: 'běijīng', m: 'Bắc Kinh' },
+          { h: '穷', p: 'qióng', m: 'Nghèo' },
+          { h: '女', p: 'nǚ', m: 'Nữ' },
+          { h: '月', p: 'yuè', m: 'Trăng' },
+          { h: '群岛', p: 'qúndǎo', m: 'Quần đảo' },
+          { h: '卷发', p: 'juǎnfà', m: 'Tóc xoăn' }
+        ],
+        grammar: [
+          'Vận mẫu "iou" khi đứng sau phụ âm viết tắt thành "iu" (ví dụ: niú – 牛).',
+          'Vận mẫu ü, üe, üan, ün khi đứng với j, q, x hoặc y đều bỏ hai dấu chấm trên đầu (yuè, qúndǎo, juǎnfà).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '姐姐，今天去北京吗？', p: 'Jiějie, jīntiān qù Běijīng ma?', m: 'Chị ơi, hôm nay đi Bắc Kinh không ạ?' },
+          { sp: 'B', h: '今天去北江，再见！', p: 'Jīntiān qù Běijiāng, zàijiàn!', m: 'Hôm nay đi Bắc Giang, tạm biệt!' }
+        ]
+      },
+      {
+        id: 'lo1-5', num: 5, title: 'Bài 5 (第五课): Ôn tập (练习)',
+        vocab: [
+          { h: '爸爸', p: 'bàba', m: 'Bố' },
+          { h: '姐姐', p: 'jiějie', m: 'Chị gái' },
+          { h: '兔子', p: 'tùzi', m: 'Con thỏ' },
+          { h: '加油', p: 'jiāyóu', m: 'Cố lên' },
+          { h: '北京', p: 'běijīng', m: 'Bắc Kinh' },
+          { h: '喜欢', p: 'xǐhuan', m: 'Thích' },
+          { h: '再见', p: 'zàijiàn', m: 'Tạm biệt' },
+          { h: '今天', p: 'jīntiān', m: 'Hôm nay' }
+        ],
+        grammar: [
+          'Ôn tập 14 thanh mẫu đã học: b, p, m, f | d, t, n, l | g, k, h | j, q, x.',
+          'Luyện ghép nhanh thanh mẫu với vận mẫu đơn, kép và mũi.',
+          'Phân biệt âm bật hơi (p, t, k, q) và không bật hơi (b, d, g, j).'
+        ],
+        dialogue: [
+          { sp: 'Cô', h: '大家加油，读得很好！', p: 'Dàjiā jiāyóu, dú de hěn hǎo!', m: 'Cả lớp cố lên, đọc rất tốt!' },
+          { sp: 'Em', h: '谢谢老师！再见！', p: 'Xièxie lǎoshī! Zàijiàn!', m: 'Em cảm ơn cô! Tạm biệt cô!' }
+        ]
+      },
+      {
+        id: 'lo1-6', num: 6, title: 'Bài 6 (第六课): Phát âm – Nhóm z, c, s',
+        vocab: [
+          { h: '孩子', p: 'háizi', m: 'Trẻ con' },
+          { h: '汉字', p: 'hànzì', m: 'Chữ Hán' },
+          { h: '猴子', p: 'hóuzi', m: 'Con khỉ' },
+          { h: '菜', p: 'cài', m: 'Thức ăn' },
+          { h: '草', p: 'cǎo', m: 'Cỏ' },
+          { h: '生词', p: 'shēngcí', m: 'Từ mới' },
+          { h: '伞', p: 'sǎn', m: 'Cái ô' },
+          { h: '三', p: 'sān', m: 'Số 3' },
+          { h: '四', p: 'sì', m: 'Số 4' }
+        ],
+        grammar: [
+          'Nhóm âm đầu lưỡi trước (thẳng lưỡi): z, c, s.',
+          '"z" đọc gần giống "ch/ts" không bật hơi; "c" bật hơi mạnh; "s" đọc như "x" nhẹ tiếng Việt.',
+          'Khi z, c, s đi với "i", âm "i" đọc là âm ư ngắn (zi, ci, si).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '这里有三把伞。', p: 'Zhèlǐ yǒu sān bǎ sǎn.', m: 'Ở đây có ba cái ô.' },
+          { sp: 'B', h: '孩子在写汉字。', p: 'Háizi zài xiě hànzì.', m: 'Trẻ con đang viết chữ Hán.' }
+        ]
+      },
+      {
+        id: 'lo1-7', num: 7, title: 'Bài 7 (第七课): Phát âm – Vận mẫu er, ua, uo, uai, ui, uan, un, uang, ueng',
+        vocab: [
+          { h: '二', p: 'èr', m: 'Số 2' },
+          { h: '耳朵', p: 'ěrduo', m: 'Tai' },
+          { h: '秘密', p: 'mìmì', m: 'Bí mật' },
+          { h: '苹果', p: 'píngguǒ', m: 'Quả táo' },
+          { h: '一朵花', p: 'yì duǒ huā', m: '1 bông hoa' },
+          { h: '花', p: 'huā', m: 'Hoa' },
+          { h: '变化', p: 'biànhuà', m: 'Thay đổi' },
+          { h: '坏', p: 'huài', m: 'Hư' },
+          { h: '快', p: 'kuài', m: 'Nhanh' },
+          { h: '回', p: 'huí', m: 'Về' },
+          { h: '鬼', p: 'guǐ', m: 'Ma quỷ' },
+          { h: '结婚', p: 'jiéhūn', m: 'Kết hôn' },
+          { h: '暖', p: 'nuǎn', m: 'Ấm áp' },
+          { h: '喜欢', p: 'xǐhuan', m: 'Thích' },
+          { h: '孙子', p: 'sūnzi', m: 'Cháu trai' },
+          { h: '黄', p: 'huáng', m: 'Màu vàng' },
+          { h: '撒谎', p: 'sāhuǎng', m: 'Nói dối' },
+          { h: '嗡嗡', p: 'wēngwēng', m: 'Vo ve' },
+          { h: '翁', p: 'wēng', m: 'Họ Ông' }
+        ],
+        grammar: [
+          'Vận mẫu cong lưỡi "er" đứng độc lập tạo thành âm tiết (ví dụ: 二 èr, 耳朵 ěrduo).',
+          'Vận mẫu "uei" viết tắt thành "ui" (huí, guǐ); "uen" viết tắt thành "un" (jiéhūn, sūnzi).',
+          'Đánh dấu thanh điệu trên "ui" thì đặt lên chữ "i"; trên "iu" thì đặt lên chữ "u".'
+        ],
+        dialogue: [
+          { sp: 'A', h: '这是一朵黄花。', p: 'Zhè shì yì duǒ huáng huā.', m: 'Đây là một bông hoa vàng.' },
+          { sp: 'B', h: '我喜欢苹果和花。', p: 'Wǒ xǐhuan píngguǒ hé huā.', m: 'Tôi thích quả táo và hoa.' }
+        ]
+      },
+      {
+        id: 'lo1-8', num: 8, title: 'Bài 8 (第八课): Phát âm – Nhóm zh, ch, sh, r',
+        vocab: [
+          { h: '猪', p: 'zhū', m: 'Con heo' },
+          { h: '中国', p: 'zhōngguó', m: 'Trung Quốc' },
+          { h: '车', p: 'chē', m: 'Xe' },
+          { h: '吃', p: 'chī', m: 'Ăn' },
+          { h: '周末', p: 'zhōumò', m: 'Cuối tuần' },
+          { h: '茶', p: 'chá', m: 'Trà' },
+          { h: '少', p: 'shǎo', m: 'Ít' },
+          { h: '十', p: 'shí', m: 'Số 10' },
+          { h: '水', p: 'shuǐ', m: 'Nước' },
+          { h: '日', p: 'rì', m: 'Mặt trời' },
+          { h: '肉', p: 'ròu', m: 'Thịt' },
+          { h: '人', p: 'rén', m: 'Người' }
+        ],
+        grammar: [
+          'Nhóm âm uốn lưỡi (cong lưỡi lên ngạc cứng): zh, ch, sh, r.',
+          '"ch" bật hơi mạnh hơn "zh"; "sh" và "r" cong lưỡi nhẹ nhàng.',
+          'Khi đi với "i", các âm zhi, chi, shi, ri là âm tiết đọc thẳng.'
+        ],
+        dialogue: [
+          { sp: 'A', h: '周末你去中国吗？', p: 'Zhōumò nǐ qù Zhōngguó ma?', m: 'Cuối tuần bạn đi Trung Quốc không?' },
+          { sp: 'B', h: '不去，我在家喝茶吃肉。', p: 'Bú qù, wǒ zài jiā hē chá chī ròu.', m: 'Không đi, tôi ở nhà uống trà ăn thịt.' }
+        ]
+      },
+      {
+        id: 'lo1-9', num: 9, title: 'Bài 9 (第九课): 9 Quy tắc đọc – viết phiên âm quan trọng',
+        vocab: [
+          { h: '你好', p: 'ní hǎo', m: 'Xin chào (biến điệu)' },
+          { h: '不是', p: 'búshì', m: 'Không phải' },
+          { h: '不去', p: 'búqù', m: 'Không đi' },
+          { h: '一个', p: 'yígè', m: 'Một cái' },
+          { h: '一朵花', p: 'yì duǒ huā', m: 'Một bông hoa' },
+          { h: '鱼', p: 'yú', m: 'Con cá' },
+          { h: '五', p: 'wǔ', m: 'Số 5' }
+        ],
+        grammar: [
+          '1. Quy tắc thêm y/w khi không có thanh mẫu: i → yi, u → wu, ü → yu.',
+          '2. Bỏ hai dấu chấm trên ü khi đi với j, q, x (ju, qu, xu).',
+          '3. Giữ nguyên hai dấu chấm trên ü khi đi với n, l (nǚ, lǜ).',
+          '4. Viết tắt iou → iu, uei → ui, uen → un khi có thanh mẫu đứng trước.',
+          '5. Biến điệu hai thanh 3 đi liền nhau: 3 + 3 → 2 + 3 (你好 nǐ hǎo → ní hǎo).',
+          '6. Biến điệu ba thanh 3: 3 + 3 + 3 → 2 + 2 + 3 hoặc 3 + 2 + 3 tùy cụm nghĩa.',
+          '7. Biến điệu bốn thanh 3: đọc ngắt theo cặp nghĩa.',
+          '8. Biến điệu của 不 (bù): trước thanh 1, 2, 3 đọc bù; trước thanh 4 đọc bú (不是 búshì, 不去 búqù).',
+          '9. Biến điệu của 一 (yī): đọc yī khi đếm số; trước thanh 4 đọc yí; trước thanh 1, 2, 3 đọc yì.'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你好！你不是中国人吗？', p: 'Ní hǎo! Nǐ búshì Zhōngguórén ma?', m: 'Xin chào! Bạn không phải người Trung Quốc à?' },
+          { sp: 'B', h: '不是，我是越南人。', p: 'Búshì, wǒ shì Yuènánrén.', m: 'Không phải, tôi là người Việt Nam.' }
+        ]
+      },
+      {
+        id: 'lo1-10', num: 10, title: 'Bài 10 (第十课): 8 nét cơ bản & 14 quy tắc viết chữ Hán (汉字基本笔画书写)',
+        vocab: [
+          { h: '横', p: 'héng', m: 'Nét ngang (一)' },
+          { h: '竖', p: 'shù', m: 'Nét sổ (丨)' },
+          { h: '点', p: 'diǎn', m: 'Nét chấm (丶)' },
+          { h: '提', p: 'tí', m: 'Nét hất' },
+          { h: '撇', p: 'piě', m: 'Nét phẩy (丿)' },
+          { h: '捺', p: 'nà', m: 'Nét mác' },
+          { h: '弯', p: 'wān', m: 'Nét cong' },
+          { h: '钩', p: 'gōu', m: 'Nét móc' }
+        ],
+        grammar: [
+          '8 nét cơ bản: 横 (héng), 竖 (shù), 点 (diǎn), 提 (tí), 撇 (piě), 捺 (nà), 弯 (wān), 钩 (gōu).',
+          '14 quy tắc viết chữ Hán: (1) Trên trước dưới sau, (2) Phẩy trước mác sau, (3) Ngang trước phẩy sau, (4) Trái trước phải sau, (5) Ngoài trước trong sau, (6) Giữa trước hai bên sau, (7) Vào trước đóng sau.',
+          '(8) Ngang cắt sổ viết ngang trước sổ sau, (9) Ngang tiếp xúc sổ viết sổ trước ngang sau, (10) Chấm trên trái viết trước, (11) Chấm trên phải viết sau, (12) Chấm dưới viết sau, (13) Bộ diên/quai xước (辶/廴) viết sau cùng, (14) Nét sổ gập viết sau cùng.'
+        ],
+        dialogue: [
+          { sp: 'Cô', h: '写汉字要先横后竖。', p: 'Xiě hànzì yào xiān héng hòu shù.', m: 'Viết chữ Hán phải ngang trước sổ sau.' },
+          { sp: 'Em', h: '好的，我记住了！', p: 'Hǎo de, wǒ jìzhù le!', m: 'Vâng ạ, em nhớ rồi!' }
+        ]
+      },
+      {
+        id: 'lo1-11', num: 11, title: 'Bài 11 (第十一课): Tổng hợp hệ thống Pinyin & Âm tiết đọc thẳng (整体认读音节)',
+        vocab: [
+          { h: '只', p: 'zhī', m: 'Âm tiết zhi' },
+          { h: '吃', p: 'chī', m: 'Âm tiết chi' },
+          { h: '十', p: 'shí', m: 'Âm tiết shi' },
+          { h: '日', p: 'rì', m: 'Âm tiết ri' },
+          { h: '字', p: 'zì', m: 'Âm tiết zi' },
+          { h: '词', p: 'cí', m: 'Âm tiết ci' },
+          { h: '四', p: 'sì', m: 'Âm tiết si' },
+          { h: '一', p: 'yī', m: 'Âm tiết yi' },
+          { h: '五', p: 'wǔ', m: 'Âm tiết wu' },
+          { h: '鱼', p: 'yú', m: 'Âm tiết yu' },
+          { h: '也', p: 'yě', m: 'Âm tiết ye' },
+          { h: '月', p: 'yuè', m: 'Âm tiết yue' },
+          { h: '圆', p: 'yuán', m: 'Âm tiết yuan' },
+          { h: '音', p: 'yīn', m: 'Âm tiết yin' },
+          { h: '云', p: 'yún', m: 'Âm tiết yun' },
+          { h: '英', p: 'yīng', m: 'Âm tiết ying' }
+        ],
+        grammar: [
+          '16 âm tiết đọc thẳng (không cần đánh vần): zhi, chi, shi, ri, zi, ci, si, yi, wu, yu, ye, yue, yuan, yin, yun, ying.',
+          'Hệ thống 23 thanh mẫu: b, p, m, f, d, t, n, l, g, k, h, j, q, x, zh, ch, sh, r, z, c, s, y, w.'
+        ],
+        dialogue: [
+          { sp: 'A', h: '整体认读音节有十六个。', p: 'Zhěngtǐ rèndú yīnjié yǒu shíliù gè.', m: 'Âm tiết đọc thẳng có 16 âm.' },
+          { sp: 'B', h: '我会读了！', p: 'Wǒ huì dú le!', m: 'Tôi biết đọc rồi!' }
+        ]
+      },
+      {
+        id: 'lo1-12', num: 12, title: 'Bài 12 (第十二课): Ôn tập & Kiểm tra (考试 - 练习)',
+        vocab: [
+          { h: '灯笼', p: 'dēnglóng', m: 'Đèn lồng' },
+          { h: '哭', p: 'kū', m: 'Khóc' },
+          { h: '足球', p: 'zúqiú', m: 'Bóng đá' },
+          { h: '英雄', p: 'yīngxióng', m: 'Anh hùng' },
+          { h: '小狗', p: 'xiǎogǒu', m: 'Chó con' },
+          { h: '蜘蛛', p: 'zhīzhū', m: 'Con nhện' }
+        ],
+        grammar: [
+          'Kiểm tra tổng hợp phần Pinyin (thanh mẫu, vận mẫu, thanh điệu, biến điệu).',
+          'Đọc đúng các từ khó có vần ghép và âm uốn lưỡi: 灯笼, 足球, 英雄, 蜘蛛.'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你喜欢踢足球吗？', p: 'Nǐ xǐhuan tī zúqiú ma?', m: 'Bạn thích đá bóng không?' },
+          { sp: 'B', h: '喜欢！我也喜欢灯笼。', p: 'Xǐhuan! Wǒ yě xǐhuan dēnglóng.', m: 'Thích! Tôi cũng thích đèn lồng.' }
+        ]
+      },
+      {
+        id: 'lo1-13', num: 13, title: 'Bài 13 (第十三课): 你好 (Nǐ hǎo - Xin chào)',
+        vocab: [
+          { h: '你', p: 'nǐ', m: 'Bạn' },
+          { h: '好', p: 'hǎo', m: 'Tốt, khỏe' },
+          { h: '你好', p: 'nǐhǎo', m: 'Xin chào' },
+          { h: '吗', p: 'ma', m: 'Không (trợ từ ngữ khí)' },
+          { h: '我', p: 'wǒ', m: 'Tôi' },
+          { h: '很', p: 'hěn', m: 'Rất' }
+        ],
+        grammar: [
+          'Câu hỏi Yes/No với trợ từ ngữ khí 吗 (ma) đặt ở cuối câu.',
+          'Trả lời sức khỏe: 我很好 (Wǒ hěn hǎo) – Tôi rất khỏe.'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你好！', p: 'Nǐ hǎo!', m: 'Xin chào!' },
+          { sp: 'B', h: '你好！', p: 'Nǐ hǎo!', m: 'Xin chào!' },
+          { sp: 'A', h: '你好吗？', p: 'Nǐ hǎo ma?', m: 'Bạn khỏe không?' },
+          { sp: 'B', h: '我很好。', p: 'Wǒ hěn hǎo.', m: 'Tôi rất khỏe.' }
+        ]
+      },
+      {
+        id: 'lo1-14', num: 14, title: 'Bài 14 (第十四课): 你叫什么？ (Nǐ jiào shénme? - Bạn tên là gì?)',
+        vocab: [
+          { h: '叫', p: 'jiào', m: 'Gọi là, tên là' },
+          { h: '什么', p: 'shénme', m: 'Cái gì' },
+          { h: '是', p: 'shì', m: 'Là' },
+          { h: '哪', p: 'nǎ', m: 'Nào' },
+          { h: '国', p: 'guó', m: 'Nước' },
+          { h: '人', p: 'rén', m: 'Người' },
+          { h: '越南', p: 'yuènán', m: 'Việt Nam' },
+          { h: '英国', p: 'yīngguó', m: 'Anh' },
+          { h: '美国', p: 'měiguó', m: 'Mỹ' },
+          { h: '中国', p: 'zhōngguó', m: 'Trung Quốc' }
+        ],
+        grammar: [
+          'Động từ + 什么 (ví dụ: 叫什么 – tên gì?).',
+          '什么 + Danh từ (ví dụ: 什么书 – sách gì?).',
+          '哪 + Lượng từ/Danh từ (ví dụ: 哪国人 – người nước nào?).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你叫什么？', p: 'Nǐ jiào shénme?', m: 'Bạn tên là gì?' },
+          { sp: 'B', h: '我叫李小龙。', p: 'Wǒ jiào Lǐ Xiǎolóng.', m: 'Tôi tên là Lý Tiểu Long.' },
+          { sp: 'A', h: '你是哪国人？', p: 'Nǐ shì nǎ guó rén?', m: 'Bạn là người nước nào?' },
+          { sp: 'B', h: '我是越南人。', p: 'Wǒ shì Yuènánrén.', m: 'Tôi là người Việt Nam.' }
+        ]
+      },
+      {
+        id: 'lo1-15', num: 15, title: 'Bài 15 (第十五课): 你家在哪儿？ (Nǐ jiā zài nǎr? - Nhà bạn ở đâu?)',
+        vocab: [
+          { h: '家', p: 'jiā', m: 'Nhà' },
+          { h: '在', p: 'zài', m: 'Ở' },
+          { h: '哪儿', p: 'nǎr', m: 'Ở đâu' },
+          { h: '胡志明', p: 'húzhìmíng', m: 'Hồ Chí Minh' },
+          { h: '河内', p: 'hénèi', m: 'Hà Nội' },
+          { h: '北京', p: 'běijīng', m: 'Bắc Kinh' },
+          { h: '他', p: 'tā', m: 'Anh ấy' },
+          { h: '她', p: 'tā', m: 'Cô ấy' }
+        ],
+        grammar: [
+          'Cấu trúc hỏi nơi chốn: Chủ ngữ + 在 + 哪儿？',
+          'Trả lời: Chủ ngữ + 在 + Địa điểm.'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你家在哪儿？', p: 'Nǐ jiā zài nǎr?', m: 'Nhà bạn ở đâu?' },
+          { sp: 'B', h: '我家在河内。', p: 'Wǒ jiā zài Hénèi.', m: 'Nhà tôi ở Hà Nội.' },
+          { sp: 'A', h: '他家在哪儿？', p: 'Tā jiā zài nǎr?', m: 'Nhà anh ấy ở đâu?' },
+          { sp: 'B', h: '他家在胡志明。', p: 'Tā jiā zài Húzhìmíng.', m: 'Nhà anh ấy ở Hồ Chí Minh.' }
+        ]
+      },
+      {
+        id: 'lo1-16', num: 16, title: 'Bài 16 (第十六课): 爸爸、妈妈 (Bàba, māma - Bố, Mẹ)',
+        vocab: [
+          { h: '这', p: 'zhè', m: 'Đây' },
+          { h: '那', p: 'nà', m: 'Kia' },
+          { h: '爸爸', p: 'bàba', m: 'Bố' },
+          { h: '妈妈', p: 'māma', m: 'Mẹ' },
+          { h: '哥哥', p: 'gēge', m: 'Anh trai' },
+          { h: '弟弟', p: 'dìdi', m: 'Em trai' },
+          { h: '姐姐', p: 'jiějie', m: 'Chị gái' },
+          { h: '妹妹', p: 'mèimei', m: 'Em gái' },
+          { h: '不', p: 'bù', m: 'Không' }
+        ],
+        grammar: [
+          'Biến điệu của 不: đọc "bù" trước thanh 1, 2, 3; đọc "bú" trước thanh 4 (不是 búshì, 不去 búqù).',
+          'Đại từ chỉ định: 这 (đây – gần), 那 (kia – xa).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '这是你哥哥吗？', p: 'Zhè shì nǐ gēge ma?', m: 'Đây là anh trai bạn à?' },
+          { sp: 'B', h: '这是我哥哥。', p: 'Zhè shì wǒ gēge.', m: 'Đây là anh trai tôi.' },
+          { sp: 'A', h: '那是你爸爸吗？', p: 'Nà shì nǐ bàba ma?', m: 'Kia là bố bạn à?' },
+          { sp: 'B', h: '那不是我爸爸。', p: 'Nà búshì wǒ bàba.', m: 'Kia không phải bố tôi.' }
+        ]
+      },
+      {
+        id: 'lo1-17', num: 17, title: 'Bài 17 (第十七课): 我有一只小猫 (Wǒ yǒu yì zhī xiǎo māo - Tôi có một con mèo)',
+        vocab: [
+          { h: '有', p: 'yǒu', m: 'Có' },
+          { h: '没有', p: 'méiyǒu', m: 'Không có' },
+          { h: '猫', p: 'māo', m: 'Mèo' },
+          { h: '狗', p: 'gǒu', m: 'Chó' },
+          { h: '只', p: 'zhī', m: 'Con (lượng từ)' },
+          { h: '小', p: 'xiǎo', m: 'Nhỏ' },
+          { h: '一', p: 'yī', m: 'Số 1' },
+          { h: '二', p: 'èr', m: 'Số 2' },
+          { h: '两', p: 'liǎng', m: 'Hai (số lượng)' },
+          { h: '三', p: 'sān', m: 'Số 3' },
+          { h: '四', p: 'sì', m: 'Số 4' },
+          { h: '五', p: 'wǔ', m: 'Số 5' },
+          { h: '六', p: 'liù', m: 'Số 6' },
+          { h: '七', p: 'qī', m: 'Số 7' },
+          { h: '八', p: 'bā', m: 'Số 8' },
+          { h: '九', p: 'jiǔ', m: 'Số 9' },
+          { h: '十', p: 'shí', m: 'Số 10' }
+        ],
+        grammar: [
+          'Phân biệt 二 (dùng khi đếm số, số thứ tự) và 两 (dùng trước lượng từ chỉ số lượng: 两只小狗).',
+          'Phủ định của 有 là 没有 (không dùng 不有).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '我有一只小猫。', p: 'Wǒ yǒu yì zhī xiǎo māo.', m: 'Tôi có một con mèo nhỏ.' },
+          { sp: 'B', h: '他有两只小狗。', p: 'Tā yǒu liǎng zhī xiǎo gǒu.', m: 'Anh ấy có hai con chó nhỏ.' }
+        ]
+      },
+      {
+        id: 'lo1-18', num: 18, title: 'Bài 18 (第十八课): 我家不大 (Wǒ jiā bú dà - Nhà tôi không to)',
+        vocab: [
+          { h: '房子', p: 'fángzi', m: 'Nhà' },
+          { h: '大', p: 'dà', m: 'To' },
+          { h: '个', p: 'gè', m: 'Cái (lượng từ)' },
+          { h: '房间', p: 'fángjiān', m: 'Phòng' },
+          { h: '厨房', p: 'chúfáng', m: 'Nhà bếp' }
+        ],
+        grammar: [
+          'Cách dùng lượng từ phổ biến nhất 个: Số từ + 个 + Danh từ (ví dụ: 五个房间, 十个房间).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '他家很大，他家有十个房间。', p: 'Tā jiā hěn dà, tā jiā yǒu shí gè fángjiān.', m: 'Nhà anh ấy rất to, nhà anh ấy có 10 phòng.' },
+          { sp: 'B', h: '我家不大，我家有五个房间。', p: 'Wǒ jiā bú dà, wǒ jiā yǒu wǔ gè fángjiān.', m: 'Nhà tôi không to, nhà tôi có 5 phòng.' }
+        ]
+      },
+      {
+        id: 'lo1-19', num: 19, title: 'Bài 19 (第十九课): Ôn tập (练习)',
+        vocab: [
+          { h: '你好', p: 'nǐhǎo', m: 'Xin chào' },
+          { h: '越南', p: 'yuènán', m: 'Việt Nam' },
+          { h: '河内', p: 'hénèi', m: 'Hà Nội' },
+          { h: '爸爸', p: 'bàba', m: 'Bố' },
+          { h: '小猫', p: 'xiǎo māo', m: 'Mèo con' },
+          { h: '房间', p: 'fángjiān', m: 'Phòng' },
+          { h: '厨房', p: 'chúfáng', m: 'Nhà bếp' },
+          { h: '没有', p: 'méiyǒu', m: 'Không có' }
+        ],
+        grammar: [
+          'Ôn tập tổng hợp bài 13–18: Số đếm 1–10, chào hỏi, giới thiệu tên & quốc tịch, gia đình, thú cưng và nhà cửa.'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你家有几只猫？', p: 'Nǐ jiā yǒu jǐ zhī māo?', m: 'Nhà bạn có mấy con mèo?' },
+          { sp: 'B', h: '我家没有猫，有两只小狗。', p: 'Wǒ jiā méiyǒu māo, yǒu liǎng zhī xiǎo gǒu.', m: 'Nhà tôi không có mèo, có hai con chó nhỏ.' }
+        ]
+      },
+      {
+        id: 'lo1-20', num: 20, title: 'Bài 20 (第二十课): 我要苹果，你呢？ (Wǒ yào píngguǒ, nǐ ne? - Tôi mua táo, còn bạn?)',
+        vocab: [
+          { h: '水果', p: 'shuǐguǒ', m: 'Hoa quả' },
+          { h: '苹果', p: 'píngguǒ', m: 'Quả táo' },
+          { h: '果汁', p: 'guǒzhī', m: 'Nước ép' },
+          { h: '汽水', p: 'qìshuǐ', m: 'Nước có ga' },
+          { h: '茶', p: 'chá', m: 'Trà' },
+          { h: '要', p: 'yào', m: 'Cần, muốn, phải' },
+          { h: '呢', p: 'ne', m: 'Thì sao' },
+          { h: '面包', p: 'miànbāo', m: 'Bánh mì' },
+          { h: '牛奶', p: 'niúnǎi', m: 'Sữa bò' },
+          { h: '鸡蛋', p: 'jīdàn', m: 'Trứng gà' }
+        ],
+        grammar: [
+          'Trợ từ ngữ khí 呢 (ne) dùng để hỏi lại: 你呢？ (Còn bạn thì sao?).',
+          'Động từ 要 (yào) diễn tả mong muốn/cần mua gì.'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你要什么？', p: 'Nǐ yào shénme?', m: 'Bạn muốn gì?' },
+          { sp: 'B', h: '我要苹果，你呢？', p: 'Wǒ yào píngguǒ, nǐ ne?', m: 'Tôi muốn táo, còn bạn?' },
+          { sp: 'A', h: '我不要汽水，我要茶。', p: 'Wǒ bú yào qìshuǐ, wǒ yào chá.', m: 'Tôi không muốn nước có ga, tôi muốn trà.' }
+        ]
+      },
+      {
+        id: 'lo1-21', num: 21, title: 'Bài 21 (第二十一课): 我喜欢海鲜 (Wǒ xǐhuan hǎixiān - Tôi thích hải sản)',
+        vocab: [
+          { h: '喜欢', p: 'xǐhuan', m: 'Thích' },
+          { h: '海鲜', p: 'hǎixiān', m: 'Hải sản' },
+          { h: '也', p: 'yě', m: 'Cũng' }
+        ],
+        grammar: [
+          'Phó từ 也 (yě – cũng) luôn đứng trước động từ: 我也喜欢 (Tôi cũng thích).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '我喜欢海鲜。', p: 'Wǒ xǐhuan hǎixiān.', m: 'Tôi thích hải sản.' },
+          { sp: 'B', h: '我也喜欢海鲜。', p: 'Wǒ yě xǐhuan hǎixiān.', m: 'Tôi cũng thích hải sản.' }
+        ]
+      },
+      {
+        id: 'lo1-22', num: 22, title: 'Bài 22 (第二十二课): 我有中文课 (Wǒ yǒu zhōngwén kè - Tôi có tiết Tiếng Trung)',
+        vocab: [
+          { h: '中文', p: 'zhōngwén', m: 'Tiếng Trung' },
+          { h: '课', p: 'kè', m: 'Tiết học/môn học' },
+          { h: '有', p: 'yǒu', m: 'Có' }
+        ],
+        grammar: [
+          'Nói về môn học/tiết học: Chủ ngữ + 有 + Tên môn + 课.'
+        ],
+        dialogue: [
+          { sp: 'A', h: '今天你有中文课吗？', p: 'Jīntiān nǐ yǒu zhōngwén kè ma?', m: 'Hôm nay bạn có tiết Tiếng Trung không?' },
+          { sp: 'B', h: '有，我有中文课。', p: 'Yǒu, wǒ yǒu zhōngwén kè.', m: 'Có, tôi có tiết Tiếng Trung.' }
+        ]
+      },
+      {
+        id: 'lo1-23', num: 23, title: 'Bài 23 (第二十三课): 现在几点？ (Xiànzài jǐ diǎn? - Bây giờ là mấy giờ?)',
+        vocab: [
+          { h: '现在', p: 'xiànzài', m: 'Bây giờ' },
+          { h: '几', p: 'jǐ', m: 'Mấy' },
+          { h: '点', p: 'diǎn', m: 'Giờ' }
+        ],
+        grammar: [
+          'Hỏi giờ: 现在几点？(Xiànzài jǐ diǎn?)',
+          'Trả lời: 现在 + Số + 点 (ví dụ: 现在八点 – Bây giờ là 8 giờ).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '现在几点？', p: 'Xiànzài jǐ diǎn?', m: 'Bây giờ là mấy giờ?' },
+          { sp: 'B', h: '现在八点。', p: 'Xiànzài bā diǎn.', m: 'Bây giờ là 8 giờ.' }
+        ]
+      },
+      {
+        id: 'lo1-24', num: 24, title: 'Bài 24 (第二十四课): 我去图书馆 (Wǒ qù túshūguǎn - Tôi đi thư viện)',
+        vocab: [
+          { h: '去', p: 'qù', m: 'Đi' },
+          { h: '图书馆', p: 'túshūguǎn', m: 'Thư viện' }
+        ],
+        grammar: [
+          'Cấu trúc chỉ điểm đến: Chủ ngữ + 去 + Địa điểm (我去图书馆 – Tôi đi thư viện).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你去哪儿？', p: 'Nǐ qù nǎr?', m: 'Bạn đi đâu?' },
+          { sp: 'B', h: '我去图书馆。', p: 'Wǒ qù túshūguǎn.', m: 'Tôi đi thư viện.' }
+        ]
+      },
+      {
+        id: 'lo1-25', num: 25, title: 'Bài 25 (第二十五课): Ôn tập tổng hợp (练习)',
+        vocab: [
+          { h: '苹果', p: 'píngguǒ', m: 'Quả táo' },
+          { h: '海鲜', p: 'hǎixiān', m: 'Hải sản' },
+          { h: '中文', p: 'zhōngwén', m: 'Tiếng Trung' },
+          { h: '现在', p: 'xiànzài', m: 'Bây giờ' },
+          { h: '图书馆', p: 'túshūguǎn', m: 'Thư viện' },
+          { h: '牛奶', p: 'niúnǎi', m: 'Sữa bò' },
+          { h: '面包', p: 'miànbāo', m: 'Bánh mì' },
+          { h: '鸡蛋', p: 'jīdàn', m: 'Trứng gà' }
+        ],
+        grammar: [
+          'Ôn tập toàn bộ kiến thức Sách Lộ 1 (25 bài): Pinyin, 9 quy tắc đọc viết, 8 nét cơ bản & 14 quy tắc viết chữ Hán, giao tiếp chào hỏi, gia đình, số đếm, đồ ăn, thời gian và địa điểm.'
+        ],
+        dialogue: [
+          { sp: 'Cô', h: '恭喜你完成第一册！', p: 'Gōngxǐ nǐ wánchéng dì yī cè!', m: 'Chúc mừng em đã hoàn thành Sách Lộ 1!' },
+          { sp: 'Em', h: '谢谢老师！我非常喜欢中文！', p: 'Xièxie lǎoshī! Wǒ fēicháng xǐhuan zhōngwén!', m: 'Em cảm ơn cô! Em rất thích tiếng Trung!' }
+        ]
+      }
+    ];
+
+    // SÁCH LỘ 2 (20 BÀI - CHUẨN GIÁO TRÌNH)
+    const LO2_LESSONS = [
+      {
+        id: 'lo2-1', num: 1, title: 'Bài 1 (第一课): 他比我高 (Tā bǐ wǒ gāo - Anh ấy cao hơn tôi)',
+        vocab: [
+          { h: '多', p: 'duō', m: 'Nhiều' },
+          { h: '她', p: 'tā', m: 'Cô ấy' },
+          { h: '汉语', p: 'hànyǔ', m: 'Tiếng Trung' },
+          { h: '英语', p: 'yīngyǔ', m: 'Tiếng Anh' },
+          { h: '法语', p: 'fǎyǔ', m: 'Tiếng Pháp' },
+          { h: '高', p: 'gāo', m: 'Cao' },
+          { h: '比', p: 'bǐ', m: 'Hơn' },
+          { h: '艺术', p: 'yìshù', m: 'Nghệ thuật' },
+          { h: '谢谢', p: 'xièxie', m: 'Cảm ơn' },
+          { h: '今年', p: 'jīnnián', m: 'Năm nay' },
+          { h: '说', p: 'shuō', m: 'Nói' }
+        ],
+        grammar: [
+          'Câu so sánh hơn: A + 比 + B + Tính từ (他比我高 – Anh ấy cao hơn tôi).',
+          'Câu chữ 多: (1) 有(很)+多+N (có rất nhiều), (2) 多+Tính từ (bao nhiêu), (3) Đơn vị+多 (hơn), (4) S+多+V (làm nhiều hơn).',
+          'Câu hỏi & giới thiệu tuổi: 你今年多大？/ 你多大？ → 我今年...岁。',
+          'Câu giới thiệu khả năng với 会: 我会说汉语 (phải qua học tập, rèn luyện để biết).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你多大？', p: 'Nǐ duō dà?', m: 'Bạn bao nhiêu tuổi?' },
+          { sp: 'B', h: '我今年十六岁。', p: 'Wǒ jīnnián shíliù suì.', m: 'Năm nay tôi 16 tuổi.' },
+          { sp: 'A', h: '你的汉语很好。', p: 'Nǐ de hànyǔ hěn hǎo.', m: 'Tiếng Trung của bạn rất tốt.' },
+          { sp: 'B', h: '谢谢。你会说英语吗？', p: 'Xièxie. Nǐ huì shuō yīngyǔ ma?', m: 'Cảm ơn. Bạn biết nói tiếng Anh không?' },
+          { sp: 'A', h: '会。你会说法语吗？', p: 'Huì. Nǐ huì shuō fǎyǔ ma?', m: 'Biết. Bạn biết nói tiếng Pháp không?' },
+          { sp: 'B', h: '不会。', p: 'Bú huì.', m: 'Không biết.' }
+        ]
+      },
+      {
+        id: 'lo2-2', num: 2, title: 'Bài 2 (第二课): 我的房间 (Wǒ de fángjiān - Phòng của tôi)',
+        vocab: [
+          { h: '椅子', p: 'yǐzi', m: 'Cái ghế' },
+          { h: '桌子', p: 'zhuōzi', m: 'Bàn' },
+          { h: '客厅', p: 'kètīng', m: 'Phòng khách' },
+          { h: '沙发', p: 'shāfā', m: 'Ghế sô pha' },
+          { h: '书架', p: 'shūjià', m: 'Giá sách' },
+          { h: '床', p: 'chuáng', m: 'Giường' },
+          { h: '上', p: 'shàng', m: 'Bên trên' },
+          { h: '里', p: 'lǐ', m: 'Bên trong' },
+          { h: '灯', p: 'dēng', m: 'Đèn' },
+          { h: '书', p: 'shū', m: 'Sách' }
+        ],
+        grammar: [
+          'Câu chỉ vị trí với 上 (trên), 里 (trong): Danh từ + 上/里 (桌子上 – trên bàn, 客厅里 – trong phòng khách).',
+          '在 + Danh từ chỉ nơi chốn + 上 (在桌子上 – ở trên bàn).',
+          'Trợ từ sở hữu 的: A 的 B nghĩa là B của A (我的爸爸 – bố của tôi).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '房间里有什么？', p: 'Fángjiān lǐ yǒu shénme?', m: 'Trong phòng có gì?' },
+          { sp: 'B', h: '房间里有桌子、椅子。', p: 'Fángjiān lǐ yǒu zhuōzi, yǐzi.', m: 'Trong phòng có bàn, ghế.' },
+          { sp: 'A', h: '桌子上有什么？', p: 'Zhuōzi shàng yǒu shénme?', m: 'Trên bàn có gì?' },
+          { sp: 'B', h: '桌子上有电视。', p: 'Zhuōzi shàng yǒu diànshì.', m: 'Trên bàn có tivi.' },
+          { sp: 'A', h: '书架上有什么？', p: 'Shūjià shàng yǒu shénme?', m: 'Trên giá sách có gì?' },
+          { sp: 'B', h: '书架上有很多中文书。', p: 'Shūjià shàng yǒu hěn duō zhōngwén shū.', m: 'Trên giá sách có rất nhiều sách tiếng Trung.' }
+        ]
+      },
+      {
+        id: 'lo2-3', num: 3, title: 'Bài 3 (第三课): 客厅在南方 (Kètīng zài nánfāng - Phòng khách ở phía Nam)',
+        vocab: [
+          { h: '卧室', p: 'wòshì', m: 'Phòng ngủ' },
+          { h: '东边', p: 'dōngbiān', m: 'Phía Đông' },
+          { h: '西边', p: 'xībiān', m: 'Phía Tây' },
+          { h: '南边', p: 'nánbiān', m: 'Phía Nam' },
+          { h: '北边', p: 'běibiān', m: 'Phía Bắc' },
+          { h: '饭厅', p: 'fàntīng', m: 'Phòng ăn' },
+          { h: '卫生间', p: 'wèishēngjiān', m: 'Phòng vệ sinh' },
+          { h: '门', p: 'mén', m: 'Cửa' },
+          { h: '对面', p: 'duìmiàn', m: 'Đối diện' }
+        ],
+        grammar: [
+          'Câu hỏi vị trí: Danh từ + 在哪儿？ (客厅在哪儿？ – Phòng khách ở đâu?).',
+          'Câu chỉ vị trí làm gì: 在 + Vị trí + Động từ (在家吃饭 – ở nhà ăn cơm).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '卧室在哪儿？', p: 'Wòshì zài nǎr?', m: 'Phòng ngủ ở đâu?' },
+          { sp: 'B', h: '卧室在东边。', p: 'Wòshì zài dōngbiān.', m: 'Phòng ngủ ở phía Đông.' },
+          { sp: 'A', h: '客厅在哪儿？', p: 'Kètīng zài nǎr?', m: 'Phòng khách ở đâu?' },
+          { sp: 'B', h: '客厅在南边。', p: 'Kètīng zài nánbiān.', m: 'Phòng khách ở phía Nam.' },
+          { sp: 'A', h: '卫生间在哪儿？', p: 'Wèishēngjiān zài nǎr?', m: 'Nhà vệ sinh ở đâu?' },
+          { sp: 'B', h: '卫生间在客厅对面。', p: 'Wèishēngjiān zài kètīng duìmiàn.', m: 'Nhà vệ sinh ở đối diện phòng khách.' }
+        ]
+      },
+      {
+        id: 'lo2-4', num: 4, title: 'Bài 4 (第四课): 你的花园真漂亮 (Nǐ de huāyuán zhēn piàoliang - Khu vườn của bạn thật đẹp)',
+        vocab: [
+          { h: '家具', p: 'jiājù', m: 'Đồ dùng, nội thất' },
+          { h: '花', p: 'huā', m: 'Hoa' },
+          { h: '花园', p: 'huāyuán', m: 'Hoa viên, vườn' },
+          { h: '书桌', p: 'shūzhuō', m: 'Bàn đọc sách' },
+          { h: '干净', p: 'gānjìng', m: 'Sạch sẽ' },
+          { h: '整齐', p: 'zhěngqí', m: 'Gọn gàng' },
+          { h: '漂亮', p: 'piàoliang', m: 'Đẹp' },
+          { h: '真', p: 'zhēn', m: 'Thật' },
+          { h: '你们的', p: 'nǐmen de', m: 'Của các bạn' }
+        ],
+        grammar: [
+          'Câu cảm thán: Danh từ + 真 + Tính từ (花园真漂亮 – Khu vườn thật đẹp!).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '这是我家的花园。', p: 'Zhè shì wǒ jiā de huāyuán.', m: 'Đây là vườn hoa nhà tôi.' },
+          { sp: 'B', h: '你家的花园真漂亮！', p: 'Nǐ jiā de huāyuán zhēn piàoliang!', m: 'Vườn hoa nhà bạn thật đẹp!' },
+          { sp: 'A', h: '谢谢！我爸爸、妈妈喜欢花。', p: 'Xièxie! Wǒ bàba, māma xǐhuan huā.', m: 'Cảm ơn! Bố mẹ tôi rất thích hoa.' }
+        ]
+      },
+      {
+        id: 'lo2-5', num: 5, title: 'Bài 5 (第五课): 复习 (Fùxí - Ôn tập)',
+        vocab: [
+          { h: '卫生间', p: 'wèishēngjiān', m: 'Phòng vệ sinh' },
+          { h: '饭厅', p: 'fàntīng', m: 'Phòng ăn' },
+          { h: '卧室', p: 'wòshì', m: 'Phòng ngủ' },
+          { h: '厨房', p: 'chúfáng', m: 'Phòng bếp' },
+          { h: '花', p: 'huā', m: 'Hoa' },
+          { h: '书桌', p: 'shūzhuō', m: 'Bàn đọc sách' },
+          { h: '花园', p: 'huāyuán', m: 'Vườn hoa' },
+          { h: '家具', p: 'jiājù', m: 'Nội thất' },
+          { h: '干净', p: 'gānjìng', m: 'Sạch sẽ' },
+          { h: '漂亮', p: 'piàoliang', m: 'Đẹp' }
+        ],
+        grammar: [
+          'Ôn tập Bài 1–4: Câu so sánh hơn 比, giới thiệu đồ đạc trong phòng với 上/里, hỏi vị trí 在哪儿, câu cảm thán 真.'
+        ],
+        dialogue: [
+          { sp: 'A', h: '这是我的房间，房间里有桌子、椅子。', p: 'Zhè shì wǒ de fángjiān, fángjiān lǐ yǒu zhuōzi, yǐzi.', m: 'Đây là phòng của tôi, trong phòng có bàn, ghế.' },
+          { sp: 'B', h: '书架上有很多中文书，我喜欢中文。', p: 'Shūjià shàng yǒu hěn duō zhōngwén shū, wǒ xǐhuan zhōngwén.', m: 'Trên giá sách có rất nhiều sách tiếng Trung, tôi thích tiếng Trung.' }
+        ]
+      },
+      {
+        id: 'lo2-6', num: 6, title: 'Bài 6 (第六课): 你买什么？ (Nǐ mǎi shénme? - Bạn mua gì?)',
+        vocab: [
+          { h: '买', p: 'mǎi', m: 'Mua' },
+          { h: '点心', p: 'diǎnxīn', m: 'Bánh điểm tâm' },
+          { h: '水', p: 'shuǐ', m: 'Nước' },
+          { h: '还', p: 'hái', m: 'Vẫn, còn' },
+          { h: '要', p: 'yào', m: 'Muốn, cần' },
+          { h: '和', p: 'hé', m: 'Và' },
+          { h: '东西', p: 'dōngxi', m: 'Đồ vật' },
+          { h: '瓶', p: 'píng', m: 'Bình, chai' },
+          { h: '斤', p: 'jīn', m: 'Cân Trung Quốc (500g)' }
+        ],
+        grammar: [
+          'Câu chữ 买: 买 + Danh từ (买苹果 – mua táo).',
+          'Câu chữ 要: 要 + Danh từ/Động từ (我要水果 – tôi muốn trái cây).',
+          'Câu hỏi số lượng với 几: 几 + Lượng từ + Danh từ (几个人？几瓶水？).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你买什么？', p: 'Nǐ mǎi shénme?', m: 'Bạn mua gì?' },
+          { sp: 'B', h: '我要买两瓶果汁和一瓶汽水。', p: 'Wǒ yào mǎi liǎng píng guǒzhī hé yì píng qìshuǐ.', m: 'Tôi muốn mua 2 chai nước ép và 1 chai nước ngọt.' },
+          { sp: 'A', h: '你还买什么？', p: 'Nǐ hái mǎi shénme?', m: 'Bạn còn mua gì nữa không?' },
+          { sp: 'B', h: '我买苹果，我要一斤。', p: 'Wǒ mǎi píngguǒ, wǒ yào yì jīn.', m: 'Tôi mua táo, tôi muốn 1 cân.' }
+        ]
+      },
+      {
+        id: 'lo2-7', num: 7, title: 'Bài 7 (第七课): 苹果多少钱一斤？ (Píngguǒ duōshǎo qián yì jīn? - Táo bao nhiêu tiền 1 cân?)',
+        vocab: [
+          { h: '多少', p: 'duōshǎo', m: 'Bao nhiêu' },
+          { h: '钱', p: 'qián', m: 'Tiền' },
+          { h: '块', p: 'kuài', m: 'Tệ (đồng - khẩu ngữ)' },
+          { h: '元', p: 'yuán', m: 'Tệ (đồng - viết)' },
+          { h: '毛', p: 'máo', m: 'Hào (0.1 tệ)' },
+          { h: '分', p: 'fēn', m: 'Xu (0.01 tệ)' },
+          { h: '猪肉', p: 'zhūròu', m: 'Thịt lợn' },
+          { h: '鸡', p: 'jī', m: 'Gà' },
+          { h: '一共', p: 'yígòng', m: 'Tổng cộng' },
+          { h: '零', p: 'líng', m: 'Số 0' }
+        ],
+        grammar: [
+          'Cách tính tiền Trung Quốc: 1 元 = 1 块 = 1 tệ; 1 毛 = 0.1 tệ; 1 分 = 0.01 tệ.',
+          'Phân biệt 几 và 多少: 几 hỏi số lượng ít và phải kèm lượng từ (几个人？); 多少 hỏi số lượng nhiều (hàng chục trở lên) và không cần kèm lượng từ (多少人？多少钱？).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '苹果多少钱一斤？', p: 'Píngguǒ duōshǎo qián yì jīn?', m: 'Táo bao nhiêu tiền một cân?' },
+          { sp: 'B', h: '猪肉八块四毛九一斤。你要几斤？', p: 'Zhūròu bā kuài sì máo jiǔ yì jīn. Nǐ yào jǐ jīn?', m: 'Thịt lợn 8 tệ 4 hào 9 một cân. Bạn muốn mấy cân?' },
+          { sp: 'A', h: '果汁三块二一瓶。我买四瓶，一共十二块八毛。', p: 'Guǒzhī sān kuài èr yì píng. Wǒ mǎi sì píng, yígòng shíèr kuài bā máo.', m: 'Nước ép 3 tệ 2 một chai. Tôi mua 4 chai, tổng cộng 12 tệ 8 hào.' }
+        ]
+      },
+      {
+        id: 'lo2-8', num: 8, title: 'Bài 8 (第八课): 这件衣服比那件贵一点儿 (Zhè jiàn yīfu bǐ nà jiàn guì yìdiǎnr - Bộ quần áo này đắt hơn bộ kia một chút)',
+        vocab: [
+          { h: '自行车', p: 'zìxíngchē', m: 'Xe đạp' },
+          { h: '衣服', p: 'yīfu', m: 'Quần áo' },
+          { h: '件', p: 'jiàn', m: 'Bộ, chiếc (lượng từ quần áo)' },
+          { h: '便宜', p: 'piányi', m: 'Rẻ' },
+          { h: '贵', p: 'guì', m: 'Đắt' },
+          { h: '跟', p: 'gēn', m: 'Với, cùng' },
+          { h: '一样', p: 'yíyàng', m: 'Giống nhau' },
+          { h: '一点儿', p: 'yìdiǎnr', m: 'Một chút' }
+        ],
+        grammar: [
+          'So sánh hơn: A + 比 + B + Tính từ (他比我高).',
+          'So sánh ngang bằng: A 跟 B 一样 (我跟他一样 – tôi giống anh ấy).',
+          'So sánh kém loại 1: A + 没有 + B + Tính từ (他没有我高).',
+          'So sánh kém loại 2 (phản bác): A + 不比 + B + Tính từ (我不比她矮).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '这件衣服比那件贵一点儿。', p: 'Zhè jiàn yīfu bǐ nà jiàn guì yìdiǎnr.', m: 'Bộ quần áo này đắt hơn bộ kia một chút.' },
+          { sp: 'B', h: '你的自行车跟他的自行车不一样。', p: 'Nǐ de zìxíngchē gēn tā de zìxíngchē bù yíyàng.', m: 'Xe đạp của bạn không giống xe đạp của anh ấy.' }
+        ]
+      },
+      {
+        id: 'lo2-9', num: 9, title: 'Bài 9 (第九课): 复习 (Fùxí - Ôn tập từ mới & mẫu câu)',
+        vocab: [
+          { h: '家具', p: 'jiājù', m: 'Đồ dùng' },
+          { h: '东西', p: 'dōngxi', m: 'Đồ vật' },
+          { h: '书桌', p: 'shūzhuō', m: 'Bàn đọc sách' },
+          { h: '门', p: 'mén', m: 'Cửa' },
+          { h: '东边', p: 'dōngbiān', m: 'Phía Đông' },
+          { h: '西边', p: 'xībiān', m: 'Phía Tây' },
+          { h: '南边', p: 'nánbiān', m: 'Phía Nam' },
+          { h: '北边', p: 'běibiān', m: 'Phía Bắc' },
+          { h: '椅子', p: 'yǐzi', m: 'Cái ghế' },
+          { h: '桌子', p: 'zhuōzi', m: 'Bàn' },
+          { h: '沙发', p: 'shāfā', m: 'Sô pha' },
+          { h: '床', p: 'chuáng', m: 'Giường' }
+        ],
+        grammar: [
+          'Mẫu câu giới thiệu đồ trong nhà: 这是 / 那是 + Danh từ.',
+          '这是 / 那是 + Chủ ngữ + 的 + Danh từ (Đây/Kia là ... của ...).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '汽水多少钱？', p: 'Qìshuǐ duōshǎo qián?', m: 'Nước có ga bao nhiêu tiền?' },
+          { sp: 'B', h: '我要一瓶，一共多少钱？', p: 'Wǒ yào yì píng, yígòng duōshǎo qián?', m: 'Tôi muốn 1 chai, tổng cộng bao nhiêu tiền?' }
+        ]
+      },
+      {
+        id: 'lo2-10', num: 10, title: 'Bài 10 (第十课): 你今天有什么课？ (Nǐ jīntiān yǒu shénme kè? - Hôm nay bạn có tiết gì?)',
+        vocab: [
+          { h: '德语', p: 'déyǔ', m: 'Tiếng Đức' },
+          { h: '历史', p: 'lìshǐ', m: 'Lịch sử' },
+          { h: '地理', p: 'dìlǐ', m: 'Địa lý' },
+          { h: '数学', p: 'shùxué', m: 'Toán học' },
+          { h: '明天', p: 'míngtiān', m: 'Ngày mai' },
+          { h: '上课', p: 'shàngkè', m: 'Lên lớp, vào học' },
+          { h: '了', p: 'le', m: 'Đã, rồi (trợ từ)' }
+        ],
+        grammar: [
+          'Trợ từ ngữ khí 了: S + Động từ + 了 + O (đã làm gì: 我妈妈买了面包).',
+          'S + Động từ + (O) + 了 (đã rồi: 我吃苹果了). Với động từ li hợp thì 了 chen vào giữa.'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你今天上了什么课？', p: 'Nǐ jīntiān shàngle shénme kè?', m: 'Hôm nay bạn đã học tiết gì?' },
+          { sp: 'B', h: '我今天上了德语课。', p: 'Wǒ jīntiān shàngle déyǔ kè.', m: 'Hôm nay tôi đã học tiết tiếng Đức.' },
+          { sp: 'A', h: '你明天有什么课？', p: 'Nǐ míngtiān yǒu shénme kè?', m: 'Ngày mai bạn có tiết gì?' },
+          { sp: 'B', h: '我明天有历史课和地理课。', p: 'Wǒ míngtiān yǒu lìshǐ kè hé dìlǐ kè.', m: 'Ngày mai tôi có tiết lịch sử và địa lý.' }
+        ]
+      },
+      {
+        id: 'lo2-11', num: 11, title: 'Bài 11 (第十一课): 汉语难不难？ (Hànyǔ nán bù nán? - Tiếng Trung có khó không?)',
+        vocab: [
+          { h: '作业', p: 'zuòyè', m: 'Bài tập về nhà' },
+          { h: '有意思', p: 'yǒuyìsi', m: 'Thú vị' },
+          { h: '科目', p: 'kēmù', m: 'Môn học' },
+          { h: '考试', p: 'kǎoshì', m: 'Thi, kiểm tra' },
+          { h: '难', p: 'nán', m: 'Khó' },
+          { h: '中学', p: 'zhōngxué', m: 'Trung học' },
+          { h: '容易', p: 'róngyì', m: 'Dễ dàng' }
+        ],
+        grammar: [
+          'Câu hỏi chính phản: Danh từ + A 不 A？ (汉语难不难？ – Tiếng Trung khó hay không khó?; 你喜欢不喜欢鱼？).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '数学难不难？', p: 'Shùxué nán bù nán?', m: 'Toán học khó hay không khó?' },
+          { sp: 'B', h: '数学不难。', p: 'Shùxué bù nán.', m: 'Toán học không khó.' },
+          { sp: 'A', h: '汉语课有意思吗？', p: 'Hànyǔ kè yǒuyìsi ma?', m: 'Tiết tiếng Trung có thú vị không?' },
+          { sp: 'B', h: '汉语课很有意思。', p: 'Hànyǔ kè hěn yǒuyìsi.', m: 'Tiết tiếng Trung rất thú vị.' }
+        ]
+      },
+      {
+        id: 'lo2-12', num: 12, title: 'Bài 12 (第十二课): 练习 (Liànxí - Ôn tập ngữ pháp & Kiểm tra)',
+        vocab: [
+          { h: '比', p: 'bǐ', m: 'Hơn' },
+          { h: '一样', p: 'yíyàng', m: 'Giống nhau' },
+          { h: '没有', p: 'méiyǒu', m: 'Không bằng / không có' },
+          { h: '会', p: 'huì', m: 'Biết (qua học tập)' },
+          { h: '真', p: 'zhēn', m: 'Thật' },
+          { h: '几', p: 'jǐ', m: 'Mấy' },
+          { h: '了', p: 'le', m: 'Đã, rồi' }
+        ],
+        grammar: [
+          'Ôn tập tổng hợp Bài 1–11: Câu so sánh (比, 跟...一样, 没有, 不比), động từ năng nguyện 会, phương vị từ (上, 里, 在哪儿), sở hữu 的, cảm thán 真, câu hỏi 几, câu hỏi chính phản A不A và trợ từ 了.'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你叫什么名字？你今年多大？', p: 'Nǐ jiào shénme míngzi? Nǐ jīnnián duō dà?', m: 'Bạn tên là gì? Năm nay bạn bao nhiêu tuổi?' },
+          { sp: 'B', h: '你会说英语吗？汉语难不难？', p: 'Nǐ huì shuō yīngyǔ ma? Hànyǔ nán bù nán?', m: 'Bạn biết nói tiếng Anh không? Tiếng Trung có khó không?' }
+        ]
+      },
+      {
+        id: 'lo2-13', num: 13, title: 'Bài 13 (第十三课): 来打乒乓球吧！ (Lái dǎ pīngpāngqiú ba! - Đến chơi bóng bàn đi!)',
+        vocab: [
+          { h: '来', p: 'lái', m: 'Đến' },
+          { h: '乒乓球', p: 'pīngpāngqiú', m: 'Bóng bàn' },
+          { h: '羽毛球', p: 'yǔmáoqiú', m: 'Cầu lông' },
+          { h: '踢', p: 'tī', m: 'Đá' },
+          { h: '足球', p: 'zúqiú', m: 'Bóng đá' },
+          { h: '学', p: 'xué', m: 'Học' },
+          { h: '学习', p: 'xuéxí', m: 'Học tập' },
+          { h: '书法', p: 'shūfǎ', m: 'Thư pháp' }
+        ],
+        grammar: [
+          'Trợ từ ngữ khí 吧 (ba): Mệnh đề + 吧！ Nghĩa là "...đi!", dùng để đề xuất, rủ rê, yêu cầu nhẹ nhàng (我们吃饭吧！你喝牛奶吧！).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你打不打乒乓球？', p: 'Nǐ dǎ bù dǎ pīngpāngqiú?', m: 'Bạn có chơi bóng bàn không?' },
+          { sp: 'B', h: '我不打乒乓球，我打羽毛球。', p: 'Wǒ bù dǎ pīngpāngqiú, wǒ dǎ yǔmáoqiú.', m: 'Tôi không chơi bóng bàn, tôi chơi cầu lông.' },
+          { sp: 'A', h: '来打乒乓球吧！', p: 'Lái dǎ pīngpāngqiú ba!', m: 'Đến chơi bóng bàn đi!' },
+          { sp: 'B', h: '我不会打乒乓球。', p: 'Wǒ bú huì dǎ pīngpāngqiú.', m: 'Tôi không biết chơi bóng bàn.' },
+          { sp: 'C', h: '我来打乒乓球，我会打乒乓球。', p: 'Wǒ lái dǎ pīngpāngqiú, wǒ huì dǎ pīngpāngqiú.', m: 'Tôi đến chơi bóng bàn, tôi biết chơi bóng bàn.' }
+        ]
+      },
+      {
+        id: 'lo2-14', num: 14, title: 'Bài 14 (第十四课): 明天有小雨！ (Míngtiān yǒu xiǎoyǔ! - Ngày mai có mưa nhỏ!)',
+        vocab: [
+          { h: '晴天', p: 'qíngtiān', m: 'Trời nắng, ngày nắng' },
+          { h: '雨', p: 'yǔ', m: 'Mưa' },
+          { h: '春天', p: 'chūntiān', m: 'Mùa xuân' },
+          { h: '夏天', p: 'xiàtiān', m: 'Mùa hè' },
+          { h: '秋天', p: 'qiūtiān', m: 'Mùa thu' },
+          { h: '最', p: 'zuì', m: 'Nhất' },
+          { h: '冬天', p: 'dōngtiān', m: 'Mùa đông' },
+          { h: '常常', p: 'chángcháng', m: 'Thường, thường xuyên' },
+          { h: '风', p: 'fēng', m: 'Gió' }
+        ],
+        grammar: [
+          'Câu chữ 常常: 常常 + Động từ (thường xuyên làm gì: 我常常看电视).',
+          'Phủ định: 不常 + Động từ (không thường làm gì).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你喜欢运动吗？', p: 'Nǐ xǐhuan yùndòng ma?', m: 'Bạn có thích thể thao không?' },
+          { sp: 'B', h: '我很喜欢。', p: 'Wǒ hěn xǐhuan.', m: 'Tôi rất thích.' },
+          { sp: 'A', h: '你常常做什么运动？', p: 'Nǐ chángcháng zuò shénme yùndòng?', m: 'Bạn thường tập môn thể thao gì?' },
+          { sp: 'B', h: '我常常打羽毛球。', p: 'Wǒ chángcháng dǎ yǔmáoqiú.', m: 'Tôi thường chơi cầu lông.' }
+        ]
+      },
+      {
+        id: 'lo2-15', num: 15, title: 'Bài 15 (第十五课): 我感冒了 (Wǒ gǎnmào le - Tôi bị cảm rồi)',
+        vocab: [
+          { h: '舒服', p: 'shūfu', m: 'Thoải mái, dễ chịu' },
+          { h: '感冒', p: 'gǎnmào', m: 'Bị cảm' },
+          { h: '病', p: 'bìng', m: 'Bệnh, ốm' },
+          { h: '头', p: 'tóu', m: 'Đầu' },
+          { h: '疼', p: 'téng', m: 'Đau' },
+          { h: '红', p: 'hóng', m: 'Đỏ' },
+          { h: '眼睛', p: 'yǎnjing', m: 'Mắt' },
+          { h: '肚子', p: 'dùzi', m: 'Bụng' },
+          { h: '地方', p: 'dìfang', m: 'Chỗ, nơi' }
+        ],
+        grammar: [
+          'Câu hỏi sức khỏe: Chủ ngữ + 什么地方不舒服？ (... có chỗ nào không khỏe?).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你不舒服吗？', p: 'Nǐ bù shūfu ma?', m: 'Bạn không khỏe à?' },
+          { sp: 'B', h: '我感冒了，头很疼。', p: 'Wǒ gǎnmào le, tóu hěn téng.', m: 'Tôi bị cảm rồi, đầu rất đau.' },
+          { sp: 'A', h: '什么地方不舒服？', p: 'Shénme dìfang bù shūfu?', m: 'Chỗ nào không khỏe?' },
+          { sp: 'B', h: '肚子不舒服。', p: 'Dùzi bù shūfu.', m: 'Bụng không khỏe.' }
+        ]
+      },
+      {
+        id: 'lo2-16', num: 16, title: 'Bài 16 (第十六课): 天气 (Tiānqì - Thời tiết)',
+        vocab: [
+          { h: '冷', p: 'lěng', m: 'Lạnh' },
+          { h: '凉快', p: 'liángkuai', m: 'Mát mẻ' },
+          { h: '温暖', p: 'wēnnuǎn', m: 'Ấm áp' },
+          { h: '热', p: 'rè', m: 'Nóng' },
+          { h: '雪', p: 'xuě', m: 'Tuyết' },
+          { h: '彩虹', p: 'cǎihóng', m: 'Cầu vồng' },
+          { h: '云', p: 'yún', m: 'Mây' },
+          { h: '黑夜', p: 'hēiyè', m: 'Ban đêm' },
+          { h: '白天', p: 'báitiān', m: 'Ban ngày' }
+        ],
+        grammar: [
+          'Câu hỏi thời tiết: 今天天气怎么样？ (Thời tiết hôm nay thế nào?).',
+          'Trả lời: 今天... (ví dụ: 今天是晴天，天气不冷).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '今天天气怎么样？', p: 'Jīntiān tiānqì zěnmeyàng?', m: 'Thời tiết hôm nay thế nào?' },
+          { sp: 'B', h: '今天是晴天，天气不冷。', p: 'Jīntiān shì qíngtiān, tiānqì bù lěng.', m: 'Hôm nay trời nắng, thời tiết không lạnh.' },
+          { sp: 'A', h: '明天呢？', p: 'Míngtiān ne?', m: 'Thế còn ngày mai?' }
+        ]
+      },
+      {
+        id: 'lo2-17', num: 17, title: 'Bài 17 (第十七课): 一年有四个季节 (Yì nián yǒu sì gè jìjié - Một năm có 4 mùa)',
+        vocab: [
+          { h: '季节', p: 'jìjié', m: 'Mùa' },
+          { h: '暖和', p: 'nuǎnhuo', m: 'Ấm áp' },
+          { h: '暑假', p: 'shǔjià', m: 'Kỳ nghỉ hè' },
+          { h: '冰激凌', p: 'bīngjilíng', m: 'Kem' },
+          { h: '新年', p: 'xīnnián', m: 'Năm mới' },
+          { h: '因为', p: 'yīnwèi', m: 'Bởi vì' },
+          { h: '所以', p: 'suǒyǐ', m: 'Cho nên' }
+        ],
+        grammar: [
+          'Luyện đọc đoạn văn miêu tả 4 mùa ở Hà Nội (春天, 夏天, 秋天, 冬天).',
+          'Cặp liên từ nguyên nhân - kết quả: 因为... 所以... (Vì... cho nên...).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '一年有几个季节？', p: 'Yì nián yǒu jǐ gè jìjié?', m: 'Một năm có mấy mùa?' },
+          { sp: 'B', h: '一年有四个季节：春天、夏天、秋天和冬天。', p: 'Yì nián yǒu sì gè jìjié: chūntiān, xiàtiān, qiūtiān hé dōngtiān.', m: 'Một năm có 4 mùa: xuân, hạ, thu, đông.' }
+        ]
+      },
+      {
+        id: 'lo2-18', num: 18, title: 'Bài 18 (第十八课): Nhận biết chữ Hán và một số bộ thủ cơ bản',
+        vocab: [
+          { h: '亻', p: 'rén', m: 'Bộ Nhân đứng (người)' },
+          { h: '口', p: 'kǒu', m: 'Bộ Khẩu (miệng)' },
+          { h: '女', p: 'nǚ', m: 'Bộ Nữ (phụ nữ)' },
+          { h: '山', p: 'shān', m: 'Bộ Sơn (núi)' },
+          { h: '目', p: 'mù', m: 'Bộ Mục (mắt)' },
+          { h: '日', p: 'rì', m: 'Bộ Nhật (mặt trời)' },
+          { h: '氵', p: 'shuǐ', m: 'Bộ Thủy (ba chấm thủy)' },
+          { h: '牛', p: 'niú', m: 'Bộ Ngưu (trâu, bò)' },
+          { h: '木', p: 'mù', m: 'Bộ Mộc (cây cối)' },
+          { h: '扌', p: 'shǒu', m: 'Bộ Thủ (tay gảy)' }
+        ],
+        grammar: [
+          'Nhận biết ý nghĩa 10 bộ thủ cơ bản thường gặp trong chữ Hán: Nhân (亻), Khẩu (口), Nữ (女), Sơn (山), Mục (目), Nhật (日), Thủy (氵), Ngưu (牛), Mộc (木), Thủ (扌).'
+        ],
+        dialogue: [
+          { sp: 'Cô', h: '“吃、喝、说”都有口字旁。', p: '“Chī, hē, shuō” dōu yǒu kǒu zì páng.', m: 'Các chữ 吃, 喝, 说 đều có bộ Khẩu.' },
+          { sp: 'Em', h: '“妈、姐”都有女字旁！', p: '“Mā, jiě” dōu yǒu nǚ zì páng!', m: 'Các chữ 妈, 姐 đều có bộ Nữ ạ!' }
+        ]
+      },
+      {
+        id: 'lo2-19', num: 19, title: 'Bài 19 (第十九课): Ôn tập tổng hợp',
+        vocab: [
+          { h: '冷', p: 'lěng', m: 'Lạnh' },
+          { h: '春天', p: 'chūntiān', m: 'Mùa xuân' },
+          { h: '花园', p: 'huāyuán', m: 'Vườn hoa' },
+          { h: '雪', p: 'xuě', m: 'Tuyết' },
+          { h: '干净', p: 'gānjìng', m: 'Sạch sẽ' },
+          { h: '床', p: 'chuáng', m: 'Giường' },
+          { h: '书架', p: 'shūjià', m: 'Kệ sách' },
+          { h: '常常', p: 'chángcháng', m: 'Thường xuyên' },
+          { h: '多少', p: 'duōshǎo', m: 'Bao nhiêu' }
+        ],
+        grammar: [
+          'Ôn tập tổng hợp từ vựng, điền từ vào chỗ trống, dịch câu và hội thoại đi thư viện cuối tuần.'
+        ],
+        dialogue: [
+          { sp: 'A', h: '星期六你有课吗？', p: 'Xīngqīliù nǐ yǒu kè ma?', m: 'Thứ bảy bạn có tiết không?' },
+          { sp: 'B', h: '我没有课。', p: 'Wǒ méiyǒu kè.', m: 'Tôi không có tiết.' },
+          { sp: 'A', h: '我们一起去图书馆看书吗？', p: 'Wǒmen yìqǐ qù túshūguǎn kànshū ma?', m: 'Chúng ta cùng đi thư viện đọc sách nhé?' },
+          { sp: 'B', h: '好，星期六我们去图书馆看书。', p: 'Hǎo, xīngqīliù wǒmen qù túshūguǎn kànshū.', m: 'Được, thứ bảy chúng ta đi thư viện đọc sách.' }
+        ]
+      },
+      {
+        id: 'lo2-20', num: 20, title: 'Bài 20 (第二十课): 检查 (Kiểm tra tổng kết Lộ 2)',
+        vocab: [
+          { h: '大', p: 'dà', m: 'To, lớn' },
+          { h: '床', p: 'chuáng', m: 'Giường' },
+          { h: '书桌', p: 'shūzhuō', m: 'Bàn học' },
+          { h: '冷', p: 'lěng', m: 'Lạnh' },
+          { h: '很多', p: 'hěn duō', m: 'Rất nhiều' },
+          { h: '衣服', p: 'yīfu', m: 'Quần áo' },
+          { h: '夏天', p: 'xiàtiān', m: 'Mùa hè' },
+          { h: '鸡蛋', p: 'jīdàn', m: 'Trứng gà' },
+          { h: '沙发', p: 'shāfā', m: 'Sô pha' },
+          { h: '门', p: 'mén', m: 'Cửa' },
+          { h: '花园', p: 'huāyuán', m: 'Vườn hoa' }
+        ],
+        grammar: [
+          'Bài kiểm tra tổng kết Sách Lộ 2 gồm 5 phần: (I) Nghe hiểu, (II) Điền từ vào chỗ trống, (III) Nối chữ với hình, (IV) Hội thoại rủ chơi bóng bàn, (V) Dịch câu.'
+        ],
+        dialogue: [
+          { sp: 'A', h: '我和姐姐明天去学习书法，我们喜欢书法。', p: 'Wǒ hé jiějie míngtiān qù xuéxí shūfǎ, wǒmen xǐhuan shūfǎ.', m: 'Tôi và chị gái ngày mai đi học thư pháp, chúng tôi thích thư pháp.' },
+          { sp: 'B', h: '我喜欢冬天，我不喜欢夏天，夏天很热。', p: 'Wǒ xǐhuan dōngtiān, wǒ bù xǐhuan xiàtiān, xiàtiān hěn rè.', m: 'Tôi thích mùa đông, tôi không thích mùa hè, mùa hè rất nóng.' }
+        ]
+      }
+    ];
+
+    // SÁCH LỘ 3 (20 BÀI - CHUẨN GIÁO TRÌNH SÁCH LỘ 3.pdf)
+    const LO3_LESSONS = [
+      {
+        id: 'lo3-1', num: 1, title: 'Bài 1 (第一课): 在公园里 (Zài gōngyuán lǐ - Ở trong công viên)',
+        vocab: [
+          { h: '奶奶', p: 'nǎinai', m: 'Bà nội' },
+          { h: '爷爷', p: 'yéye', m: 'Ông nội' },
+          { h: '孩子', p: 'háizi', m: 'Trẻ em' },
+          { h: '散步', p: 'sànbù', m: 'Đi bộ' },
+          { h: '跑', p: 'pǎo', m: 'Chạy' },
+          { h: '公园', p: 'gōngyuán', m: 'Công viên' },
+          { h: '湖边', p: 'húbiān', m: 'Bờ hồ' },
+          { h: '太极拳', p: 'tàijíquán', m: 'Thái cực quyền' },
+          { h: '草地', p: 'cǎodì', m: 'Bãi cỏ' }
+        ],
+        grammar: [
+          'Cấu trúc “在” chỉ địa điểm diễn ra một hành động: Chủ ngữ + 在 + Nơi chốn + Động từ.',
+          'Ví dụ: 我在公园里跑步。(Tôi chạy ở trong công viên.)',
+          'Ví dụ: 爷爷在湖边打太极拳。(Ông nội đánh thái cực quyền ở bờ hồ.)',
+          'Ví dụ: 孩子在草地上跑。(Trẻ con chạy trên bãi cỏ.)'
+        ],
+        dialogue: [
+          { sp: 'A', h: '奶奶在哪儿？', p: 'Nǎinai zài nǎr?', m: 'Bà nội ở đâu?' },
+          { sp: 'B', h: '奶奶在公园里散步。', p: 'Nǎinai zài gōngyuán lǐ sànbù.', m: 'Bà nội đi bộ ở trong công viên.' },
+          { sp: 'A', h: '爷爷在哪儿？', p: 'Yéye zài nǎr?', m: 'Ông nội ở đâu?' },
+          { sp: 'B', h: '爷爷在湖边打太极拳。', p: 'Yéye zài húbiān dǎ tàijíquán.', m: 'Ông nội đánh thái cực quyền ở bờ hồ.' },
+          { sp: 'A', h: '孩子在哪儿？', p: 'Háizi zài nǎr?', m: 'Trẻ con ở đâu?' },
+          { sp: 'B', h: '孩子在草地上跑。', p: 'Háizi zài cǎodì shàng pǎo.', m: 'Trẻ con chạy trên bãi cỏ.' }
+        ]
+      },
+      {
+        id: 'lo3-2', num: 2, title: 'Bài 2 (第二课): 我喜欢你衣服的颜色 (Wǒ xǐhuan nǐ yīfu de yánsè - Mình thích màu sắc quần áo của bạn)',
+        vocab: [
+          { h: '颜色', p: 'yánsè', m: 'Màu sắc' },
+          { h: '红色', p: 'hóngsè', m: 'Màu đỏ' },
+          { h: '白色', p: 'báisè', m: 'Màu trắng' },
+          { h: '蓝色', p: 'lánsè', m: 'Màu xanh' },
+          { h: '黑色', p: 'hēisè', m: 'Màu đen' },
+          { h: '裤子', p: 'kùzi', m: 'Quần' },
+          { h: '鞋', p: 'xié', m: 'Giày, dép' },
+          { h: '穿', p: 'chuān', m: 'Mặc, đi (giày)' },
+          { h: '新', p: 'xīn', m: 'Mới' },
+          { h: '越来越', p: 'yuèláiyuè', m: 'Càng ngày càng' },
+          { h: '运动', p: 'yùndòng', m: 'Thể thao, vận động' }
+        ],
+        grammar: [
+          'Cấu trúc định ngữ với 的: Tính từ + 的 + Trung tâm ngữ.',
+          'Ví dụ: 我穿白色的运动鞋。(Tớ đi đôi giày thể thao màu trắng.)',
+          'Ví dụ: 妈妈穿黑色的裤子。(Mẹ mặc quần màu đen.)',
+          'Cấu trúc 越来越 + Tính từ/Động từ tâm lý: càng ngày càng (汉语课越来越有意思).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '今天晚上你穿什么颜色的衣服？', p: 'Jīntiān wǎnshang nǐ chuān shénme yánsè de yīfu?', m: 'Tối nay bạn mặc quần áo màu gì?' },
+          { sp: 'B', h: '我穿白色的衣服。', p: 'Wǒ chuān báisè de yīfu.', m: 'Tớ mặc quần áo màu trắng.' },
+          { sp: 'A', h: '你穿什么颜色的鞋？', p: 'Nǐ chuān shénme yánsè de xié?', m: 'Bạn đi giày màu gì?' },
+          { sp: 'B', h: '我也穿白色的鞋。', p: 'Wǒ yě chuān báisè de xié.', m: 'Tớ cũng đi giày màu trắng.' }
+        ]
+      },
+      {
+        id: 'lo3-3', num: 3, title: 'Bài 3 (第三课): 我跟爸爸一样喜欢京剧 (Wǒ gēn bàba yíyàng xǐhuan jīngjù - Tớ với bố giống nhau thích kinh kịch)',
+        vocab: [
+          { h: '剧院', p: 'jùyuàn', m: 'Nhà hát kịch' },
+          { h: '京剧', p: 'jīngjù', m: 'Kinh kịch' },
+          { h: '票', p: 'piào', m: 'Vé' },
+          { h: '表演', p: 'biǎoyǎn', m: 'Biểu diễn' },
+          { h: '电影', p: 'diànyǐng', m: 'Phim' },
+          { h: '高兴', p: 'gāoxìng', m: 'Vui vẻ, vui mừng' },
+          { h: '老年人', p: 'lǎoniánrén', m: 'Người già' },
+          { h: '年轻人', p: 'niánqīngrén', m: 'Người trẻ' }
+        ],
+        grammar: [
+          'So sánh ngang bằng: A 跟 B + 一样 / 不一样 (我跟爸爸一样喜欢看电视).',
+          'So sánh hơn: A 比 B + Tính từ (他的自行车比我的自行车贵一点).',
+          'So sánh kém hơn: A 没有 B + Tính từ (这件衣服没有那件衣服漂亮).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你去哪儿？', p: 'Nǐ qù nǎr?', m: 'Bạn đi đâu?' },
+          { sp: 'B', h: '去剧院看京剧。', p: 'Qù jùyuàn kàn jīngjù.', m: 'Đi nhà hát xem kinh kịch.' },
+          { sp: 'A', h: '京剧票贵吗？', p: 'Jīngjù piào guì ma?', m: 'Vé kinh kịch có đắt không?' },
+          { sp: 'B', h: '京剧票不贵。', p: 'Jīngjù piào bú guì.', m: 'Vé kinh kịch không đắt.' }
+        ]
+      },
+      {
+        id: 'lo3-4', num: 4, title: 'Bài 4 (第四课): 音乐会快要开始了 (Yīnyuèhuì kuàiyào kāishǐ le - Buổi hòa nhạc sắp bắt đầu rồi)',
+        vocab: [
+          { h: '音乐会', p: 'yīnyuèhuì', m: 'Buổi hòa nhạc' },
+          { h: '开始', p: 'kāishǐ', m: 'Bắt đầu' },
+          { h: '听', p: 'tīng', m: 'Nghe' },
+          { h: '订票', p: 'dìngpiào', m: 'Đặt vé' },
+          { h: '都', p: 'dōu', m: 'Đều' },
+          { h: '休息', p: 'xiūxi', m: 'Nghỉ ngơi' },
+          { h: '回', p: 'huí', m: 'Về, trở về' },
+          { h: '快要', p: 'kuàiyào', m: 'Sắp' }
+        ],
+        grammar: [
+          'Cấu trúc 快要...了 dùng để chỉ sự việc sắp xảy ra: Chủ ngữ + 快要 + Động từ + Tân ngữ + 了.',
+          'Ví dụ: 音乐会快要开始了。(Buổi hòa nhạc sắp bắt đầu rồi.)',
+          'Ví dụ: 夏天快要到了。(Mùa hè sắp đến rồi.)'
+        ],
+        dialogue: [
+          { sp: 'A', h: '现在几点？', p: 'Xiànzài jǐ diǎn?', m: 'Bây giờ mấy giờ?' },
+          { sp: 'B', h: '两点半。', p: 'Liǎng diǎn bàn.', m: 'Hai giờ rưỡi.' },
+          { sp: 'A', h: '比赛快要开始了。', p: 'Bǐsài kuàiyào kāishǐ le.', m: 'Trận đấu sắp bắt đầu rồi.' },
+          { sp: 'B', h: '我们走吧！', p: 'Wǒmen zǒu ba!', m: 'Chúng ta đi thôi!' }
+        ]
+      },
+      {
+        id: 'lo3-5', num: 5, title: 'Bài 5 (第五课): 复习 (Fùxí - Ôn tập Bài 1–4)',
+        vocab: [
+          { h: '公园', p: 'gōngyuán', m: 'Công viên' },
+          { h: '散步', p: 'sànbù', m: 'Đi bộ' },
+          { h: '手机', p: 'shǒujī', m: 'Điện thoại di động' },
+          { h: '广告', p: 'guǎnggào', m: 'Quảng cáo' },
+          { h: '电影', p: 'diànyǐng', m: 'Phim' },
+          { h: '一样', p: 'yíyàng', m: 'Giống nhau' }
+        ],
+        grammar: [
+          '1. “在”: Chủ ngữ + 在 + Nơi chốn + Động từ.',
+          '2. Sở hữu/định ngữ 的: Tính từ + 的 + Trung tâm ngữ.',
+          '3. So sánh ngang bằng (A 跟 B 一样/不一样), so sánh hơn (A 比 B + TT), so sánh kém (A 没有 B + TT).',
+          '4. Cấu trúc sắp xảy ra: Chủ ngữ + 快要 + Động từ + Tân ngữ + 了.'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你在家吗？', p: 'Nǐ zài jiā ma?', m: 'Bạn có ở nhà không?' },
+          { sp: 'B', h: '不在，我在公园。', p: 'Bú zài, wǒ zài gōngyuán.', m: 'Không ở nhà, tôi ở công viên.' },
+          { sp: 'A', h: '你跟我一起去看电影吗？', p: 'Nǐ gēn wǒ yìqǐ qù kàn diànyǐng ma?', m: 'Bạn đi xem phim cùng tôi không?' },
+          { sp: 'B', h: '好啊！我跟你一样喜欢看成龙的电影。', p: 'Hǎo a! Wǒ gēn nǐ yíyàng xǐhuan kàn Chéng Lóng de diànyǐng.', m: 'Được chứ! Tôi giống bạn thích xem phim Thành Long.' }
+        ]
+      },
+      {
+        id: 'lo3-6', num: 6, title: 'Bài 6 (第六课): 我跟你一起看 (Wǒ gēn nǐ yìqǐ kàn - Tớ cùng bạn đi xem)',
+        vocab: [
+          { h: '电视节目', p: 'diànshì jiémù', m: 'Chương trình TV' },
+          { h: '体育节目', p: 'tǐyù jiémù', m: 'Chương trình thể thao' },
+          { h: '教育节目', p: 'jiàoyù jiémù', m: 'Chương trình giáo dục' },
+          { h: '新闻', p: 'xīnwen', m: 'Tin tức, thời sự' },
+          { h: '天气预报', p: 'tiānqì yùbào', m: 'Dự báo thời tiết' },
+          { h: '篮球', p: 'lánqiú', m: 'Bóng rổ' },
+          { h: '一起', p: 'yìqǐ', m: 'Cùng nhau' },
+          { h: '旅游', p: 'lǚyóu', m: 'Du lịch' }
+        ],
+        grammar: [
+          'Cấu trúc A làm gì cùng B: A 跟 B 一起 + Động từ + Tân ngữ.',
+          'Ví dụ: 我跟朋友一起去中国旅游。(Tôi đi du lịch Trung Quốc cùng với bạn.)',
+          'Ví dụ: 我跟同学一起踢足球。(Tôi đá bóng cùng với bạn học.)'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你喜欢看什么电视节目？', p: 'Nǐ xǐhuan kàn shénme diànshì jiémù?', m: 'Bạn thích xem chương trình TV gì?' },
+          { sp: 'B', h: '我喜欢看新闻。', p: 'Wǒ xǐhuan kàn xīnwen.', m: 'Tôi thích xem tin tức.' },
+          { sp: 'A', h: '新闻什么时候开始？', p: 'Xīnwen shénme shíhou kāishǐ?', m: 'Tin tức khi nào bắt đầu?' },
+          { sp: 'B', h: '新闻七点开始。', p: 'Xīnwen qī diǎn kāishǐ.', m: 'Tin tức bắt đầu lúc 7 giờ.' }
+        ]
+      },
+      {
+        id: 'lo3-7', num: 7, title: 'Bài 7 (第七课): 他的表演好极了 (Tā de biǎoyǎn hǎo jí le - Biểu diễn của anh ấy tốt quá)',
+        vocab: [
+          { h: '演员', p: 'yǎnyuán', m: 'Diễn viên' },
+          { h: '表演', p: 'biǎoyǎn', m: 'Biểu diễn' },
+          { h: '极了', p: 'jí le', m: 'Vô cùng, cực kỳ' },
+          { h: '亚洲', p: 'yàzhōu', m: 'Châu Á' },
+          { h: '欧洲', p: 'ōuzhōu', m: 'Châu Âu' },
+          { h: '国际', p: 'guójì', m: 'Quốc tế' },
+          { h: '有名', p: 'yǒumíng', m: 'Nổi tiếng' },
+          { h: '下雨', p: 'xiàyǔ', m: 'Trời mưa' }
+        ],
+        grammar: [
+          'Diễn tả mức độ cao nhất với 极了: Tính từ / Động từ tâm lý + 极了 (他的表演好极了).',
+          'Nguyên nhân - kết quả: 因为 + Nguyên nhân, 所以 + Kết quả (因为下雨了，所以我没去看电影).',
+          'Cấu trúc nhấn mạnh 是...的: nhấn mạnh thời gian, địa điểm, phương thức của việc đã xảy ra (我是2023年出生的).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '这是美国电影吗？', p: 'Zhè shì Měiguó diànyǐng ma?', m: 'Đây là phim Mỹ à?' },
+          { sp: 'B', h: '不是，这是中国的。', p: 'Bú shì, zhè shì Zhōngguó de.', m: 'Không phải, đây là phim Trung Quốc.' },
+          { sp: 'A', h: '中国电影好看吗？', p: 'Zhōngguó diànyǐng hǎokàn ma?', m: 'Phim Trung Quốc có hay không?' },
+          { sp: 'B', h: '好看，他们的表演好极了！', p: 'Hǎokàn, tāmen de biǎoyǎn hǎo jí le!', m: 'Hay lắm, biểu diễn của họ tuyệt cực kỳ!' }
+        ]
+      },
+      {
+        id: 'lo3-8', num: 8, title: 'Bài 8 (第八课): 你看广告没有？ (Nǐ kàn guǎnggào méiyǒu? - Bạn xem quảng cáo chưa?)',
+        vocab: [
+          { h: '手机', p: 'shǒujī', m: 'Điện thoại di động' },
+          { h: '手表', p: 'shǒubiǎo', m: 'Đồng hồ' },
+          { h: '收音机', p: 'shōuyīnjī', m: 'Đài radio' },
+          { h: '有', p: 'yǒu', m: 'Có' },
+          { h: '没有', p: 'méiyǒu', m: 'Không có, chưa, hết' },
+          { h: '广告', p: 'guǎnggào', m: 'Quảng cáo' },
+          { h: '地铁', p: 'dìtiě', m: 'Tàu điện ngầm' },
+          { h: '市中心', p: 'shìzhōngxīn', m: 'Trung tâm thành phố' }
+        ],
+        grammar: [
+          'Cách dùng của 没: phủ định sự phát sinh hoặc hoàn thành của hành động trong quá khứ và hiện tại (我没看手机的广告).',
+          'Chỉ dùng 没 trước 有 để biểu thị không có: 我没有手表。',
+          'Câu hỏi chính phản với trải nghiệm: Động từ + 过 + Tân ngữ + 没有？'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你看广告没有？', p: 'Nǐ kàn guǎnggào méiyǒu?', m: 'Bạn xem quảng cáo chưa?' },
+          { sp: 'B', h: '什么广告？', p: 'Shénme guǎnggào?', m: 'Quảng cáo gì?' },
+          { sp: 'A', h: '手表的广告，有意思极了！', p: 'Shǒubiǎo de guǎnggào, yǒuyìsi jí le!', m: 'Quảng cáo đồng hồ, thú vị cực kỳ!' },
+          { sp: 'B', h: '我没看，你跟我一起去看吧。', p: 'Wǒ méi kàn, nǐ gēn wǒ yìqǐ qù kàn ba.', m: 'Tớ chưa xem, cậu đi xem cùng tớ nhé.' }
+        ]
+      },
+      {
+        id: 'lo3-9', num: 9, title: 'Bài 9 (第九课): 我去过故宫 (Wǒ qù guò Gùgōng - Tôi đã từng đi Cố Cung rồi)',
+        vocab: [
+          { h: '故宫', p: 'Gùgōng', m: 'Cố Cung' },
+          { h: '暑假', p: 'shǔjià', m: 'Nghỉ hè' },
+          { h: '过', p: 'guò', m: 'Qua, đã từng' },
+          { h: '长城', p: 'Chángchéng', m: 'Vạn Lý Trường Thành' },
+          { h: '台湾', p: 'Táiwān', m: 'Đài Loan' },
+          { h: '埃及', p: 'Āijí', m: 'Ai Cập' }
+        ],
+        grammar: [
+          'Trải nghiệm quá khứ với 过 (Khẳng định): Động từ + 过 (我去过伦敦 – Tôi đã từng đi London).',
+          'Phủ định: 没(有) + Động từ + 过 (他没去过埃及 – Anh ấy chưa từng đi Ai Cập).',
+          'Câu hỏi chính phản: Động từ + 过 + Tân ngữ + 没有？ (你来过中国没有？).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你暑假去了什么地方？', p: 'Nǐ shǔjià qùle shénme dìfang?', m: 'Kỳ nghỉ hè bạn đã đi đâu?' },
+          { sp: 'B', h: '我去了北京和台湾。', p: 'Wǒ qùle Běijīng hé Táiwān.', m: 'Tôi đã đi Bắc Kinh và Đài Loan.' },
+          { sp: 'A', h: '我也去过北京。', p: 'Wǒ yě qù guò Běijīng.', m: 'Tôi cũng từng đi Bắc Kinh rồi.' },
+          { sp: 'B', h: '你去过故宫吗？', p: 'Nǐ qù guò Gùgōng ma?', m: 'Bạn đã từng đi Cố Cung chưa?' },
+          { sp: 'A', h: '我去过故宫，还去过长城。', p: 'Wǒ qù guò Gùgōng, hái qù guò Chángchéng.', m: 'Tôi đi Cố Cung rồi, còn đi Trường Thành nữa.' }
+        ]
+      },
+      {
+        id: 'lo3-10', num: 10, title: 'Bài 10 (第十课): 复习、期中考试 (Ôn tập & Kiểm tra giữa kỳ)',
+        vocab: [
+          { h: '湖边', p: 'húbiān', m: 'Bờ hồ' },
+          { h: '白色', p: 'báisè', m: 'Màu trắng' },
+          { h: '运动鞋', p: 'yùndòngxié', m: 'Giày thể thao' },
+          { h: '表演', p: 'biǎoyǎn', m: 'Biểu diễn' },
+          { h: '手表', p: 'shǒubiǎo', m: 'Đồng hồ' },
+          { h: '故宫', p: 'Gùgōng', m: 'Cố Cung' }
+        ],
+        grammar: [
+          'Ôn tập giữa kỳ: A 跟 B 一起, câu hỏi chính phản Động từ + 过 + Tân ngữ + 没有, so sánh ngang bằng A 跟 B 一样/不一样, 快要...了, và cấu trúc nhấn mạnh 是...的.'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你看过京剧没有？', p: 'Nǐ kàn guò jīngjù méiyǒu?', m: 'Bạn xem kinh kịch bao giờ chưa?' },
+          { sp: 'B', h: '我看过京剧，他们的表演好极了！', p: 'Wǒ kàn guò jīngjù, tāmen de biǎoyǎn hǎo jí le!', m: 'Tôi xem rồi, biểu diễn của họ hay cực kỳ!' }
+        ]
+      },
+      {
+        id: 'lo3-11', num: 11, title: 'Bài 11 (第十一课): 吃月饼，看月亮 (Chī yuèbǐng, kàn yuèliang - Ăn bánh trung thu, ngắm trăng)',
+        vocab: [
+          { h: '中秋节', p: 'zhōngqiūjié', m: 'Tết Trung thu' },
+          { h: '月饼', p: 'yuèbǐng', m: 'Bánh trung thu' },
+          { h: '月亮', p: 'yuèliang', m: 'Trăng' },
+          { h: '端午节', p: 'duānwǔjié', m: 'Tết Đoan Ngọ' },
+          { h: '龙舟', p: 'lóngzhōu', m: 'Đua thuyền rồng' },
+          { h: '粽子', p: 'zòngzi', m: 'Bánh chưng/bánh ú' },
+          { h: '好吃', p: 'hǎochī', m: 'Ngon' }
+        ],
+        grammar: [
+          'Cấu trúc bổ sung: 除了...(以外)，S + 还 / 也... (我除了吃月饼，我还吃粽子).',
+          'Cấu trúc loại trừ: 除了...(以外)，S + 都... (除了汉语课以外，别的课我都不学).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '我去商店买月饼，你去不去商店？', p: 'Wǒ qù shāngdiàn mǎi yuèbǐng, nǐ qù bu qù shāngdiàn?', m: 'Tớ đi cửa hàng mua bánh trung thu, cậu đi không?' },
+          { sp: 'B', h: '我跟你一起去吧。', p: 'Wǒ gēn nǐ yìqǐ qù ba.', m: 'Tớ đi cùng cậu nhé.' },
+          { sp: 'A', h: '我们除了买月饼，还买什么？', p: 'Wǒmen chúle mǎi yuèbǐng, hái mǎi shénme?', m: 'Ngoài mua bánh trung thu, chúng ta còn mua gì?' },
+          { sp: 'B', h: '还买水果和点心。', p: 'Hái mǎi shuǐguǒ hé diǎnxīn.', m: 'Còn mua hoa quả và bánh điểm tâm.' }
+        ]
+      },
+      {
+        id: 'lo3-12', num: 12, title: 'Bài 12 (第十二课): 复习 & Bộ thủ (月, 日, 花, 笑, 哭)',
+        vocab: [
+          { h: '月', p: 'yuè', m: 'Bộ Nguyệt (mặt trăng)' },
+          { h: '日', p: 'rì', m: 'Bộ Nhật (mặt trời)' },
+          { h: '花', p: 'huā', m: 'Chữ Hoa (hoa)' },
+          { h: '笑', p: 'xiào', m: 'Chữ Tiếu (cười)' },
+          { h: '哭', p: 'kū', m: 'Chữ Khốc (khóc)' }
+        ],
+        grammar: [
+          'Ôn tập tổng hợp 9 điểm ngữ pháp từ Bài 1 đến Bài 11.',
+          'Tập viết và ghi nhớ bộ thủ/chữ Hán cơ bản: 月 (Nguyệt), 日 (Nhật), 花 (Hoa), 笑 (Tiếu), 哭 (Khốc).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '我比你高，哈哈！', p: 'Wǒ bǐ nǐ gāo, hāhā!', m: 'Tớ cao hơn cậu, haha!' },
+          { sp: 'B', h: '我比你矮，可是我也能做很多事。', p: 'Wǒ bǐ nǐ ǎi, kěshì wǒ yě néng zuò hěn duō shì.', m: 'Tớ thấp hơn cậu, nhưng tớ cũng làm được rất nhiều việc.' }
+        ]
+      },
+      {
+        id: 'lo3-13', num: 13, title: 'Bài 13 (第十三课): 我从北京来 (Wǒ cóng Běijīng lái - Tớ đến từ Bắc Kinh)',
+        vocab: [
+          { h: '从', p: 'cóng', m: 'Từ' },
+          { h: '来', p: 'lái', m: 'Đến' },
+          { h: '性别', p: 'xìngbié', m: 'Giới tính' },
+          { h: '女', p: 'nǚ', m: 'Nữ' },
+          { h: '男', p: 'nán', m: 'Nam' },
+          { h: '出生', p: 'chūshēng', m: 'Ra đời, sinh ra' },
+          { h: '日期', p: 'rìqī', m: 'Ngày tháng' },
+          { h: '职业', p: 'zhíyè', m: 'Nghề nghiệp' },
+          { h: '学生', p: 'xuéshēng', m: 'Học sinh' },
+          { h: '电话', p: 'diànhuà', m: 'Điện thoại' },
+          { h: '号码', p: 'hàomǎ', m: 'Số' },
+          { h: '姓', p: 'xìng', m: 'Họ' },
+          { h: '国籍', p: 'guójí', m: 'Quốc tịch' }
+        ],
+        grammar: [
+          'Hỏi xuất xứ: 你从哪里来？ → 我从北京来。/ 我从越南来。',
+          'Giới thiệu thông tin cá nhân: 姓名 (họ tên), 性别 (giới tính), 出生日期 (ngày sinh), 国籍 (quốc tịch), 职业 (nghề nghiệp), 电话 (điện thoại).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你从哪里来？', p: 'Nǐ cóng nǎlǐ lái?', m: 'Bạn đến từ đâu?' },
+          { sp: 'B', h: '我从越南来，我的国籍是越南。', p: 'Wǒ cóng Yuènán lái, wǒ de guójí shì Yuènán.', m: 'Tôi đến từ Việt Nam, quốc tịch của tôi là Việt Nam.' },
+          { sp: 'A', h: '你的职业是什么？', p: 'Nǐ de zhíyè shì shénme?', m: 'Nghề nghiệp của bạn là gì?' },
+          { sp: 'B', h: '我是一个学生。', p: 'Wǒ shì yí gè xuéshēng.', m: 'Tôi là một học sinh.' }
+        ]
+      },
+      {
+        id: 'lo3-14', num: 14, title: 'Bài 14 (第十四课): 我想来兼职 (Wǒ xiǎng lái jiānzhí - Tôi muốn đến làm thêm)',
+        vocab: [
+          { h: '训练', p: 'xùnliàn', m: 'Huấn luyện, tập luyện' },
+          { h: '可是', p: 'kěshì', m: 'Nhưng' },
+          { h: '虽然', p: 'suīrán', m: 'Mặc dù' },
+          { h: '兼职', p: 'jiānzhí', m: 'Làm thêm' },
+          { h: '女士', p: 'nǚshì', m: 'Cô, quý bà' },
+          { h: '申请', p: 'shēnqǐng', m: 'Đơn xin, đăng ký' },
+          { h: '外语', p: 'wàiyǔ', m: 'Ngoại ngữ' },
+          { h: '请', p: 'qǐng', m: 'Xin mời' },
+          { h: '做', p: 'zuò', m: 'Làm' }
+        ],
+        grammar: [
+          'Cấu trúc 除了...(以外)，S + 还/也...: 除了英语以外，我还会法语。',
+          'Cấu trúc tương phản 虽然...但是/可是... (Mặc dù... nhưng...): 她虽然不喝牛奶但是她很高。'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你好，女士，我想来兼职。这是我的申请。', p: 'Nǐ hǎo, nǚshì, wǒ xiǎng lái jiānzhí. Zhè shì wǒ de shēnqǐng.', m: 'Chào cô, tôi muốn đến làm thêm. Đây là đơn xin của tôi.' },
+          { sp: 'B', h: '你会说汉语吗？', p: 'Nǐ huì shuō hànyǔ ma?', m: 'Bạn biết nói tiếng Trung không?' },
+          { sp: 'A', h: '我会说汉语，除了汉语以外，我还说英语。', p: 'Wǒ huì shuō hànyǔ, chúle hànyǔ yǐwài, wǒ hái shuō yīngyǔ.', m: 'Tôi biết nói tiếng Trung, ngoài ra còn nói tiếng Anh.' },
+          { sp: 'B', h: '你说得很好！', p: 'Nǐ shuō de hěn hǎo!', m: 'Bạn nói rất tốt!' }
+        ]
+      },
+      {
+        id: 'lo3-15', num: 15, title: 'Bài 15 (第十五课): 练习 (Liànxí - Luyện tập)',
+        vocab: [
+          { h: '姓名', p: 'xìngmíng', m: 'Họ tên' },
+          { h: '看医生', p: 'kàn yīshēng', m: 'Đi khám bác sĩ' },
+          { h: '香蕉', p: 'xiāngjiāo', m: 'Chuối' },
+          { h: '冰淇淋', p: 'bīngqílín', m: 'Kem' },
+          { h: '星期天', p: 'xīngqītiān', m: 'Chủ nhật' },
+          { h: '小时', p: 'xiǎoshí', m: 'Tiếng đồng hồ' }
+        ],
+        grammar: [
+          'Luyện tập giới thiệu bản thân (tên, quốc tịch, ngày sinh, điện thoại).',
+          'Ôn tập 过 (khẳng định, phủ định, nghi vấn) và 除了...以外 (还/也 và 都).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你今天吃什么了？', p: 'Nǐ jīntiān chī shénme le?', m: 'Hôm nay con đã ăn gì?' },
+          { sp: 'B', h: '吃了一个香蕉、两个苹果，还有三个冰淇淋。', p: 'Chīle yí gè xiāngjiāo, liǎng gè píngguǒ, hái yǒu sān gè bīngqílín.', m: 'Con ăn 1 quả chuối, 2 quả táo, còn ăn 3 cái kem ạ.' }
+        ]
+      },
+      {
+        id: 'lo3-16', num: 16, title: 'Bài 16 (第十六课): 我们给她打电话吧 (Wǒmen gěi tā dǎ diànhuà ba - Chúng ta gọi điện thoại cho cô ấy đi)',
+        vocab: [
+          { h: '饿', p: 'è', m: 'Đói' },
+          { h: '快餐', p: 'kuàicān', m: 'Đồ ăn nhanh' },
+          { h: '名片', p: 'míngpiàn', m: 'Danh thiếp' },
+          { h: '张', p: 'zhāng', m: 'Tờ, trang, tấm (lượng từ)' },
+          { h: '替', p: 'tì', m: 'Thay, thay thế' },
+          { h: '外卖', p: 'wàimài', m: 'Giao hàng, đồ ăn mang về' },
+          { h: '饭馆', p: 'fànguǎn', m: 'Tiệm cơm' },
+          { h: '送', p: 'sòng', m: 'Đưa, tặng, giao' },
+          { h: '给', p: 'gěi', m: 'Cho' },
+          { h: '打', p: 'dǎ', m: 'Đánh, gọi (điện thoại)' },
+          { h: '菜单', p: 'càidān', m: 'Thực đơn' },
+          { h: '羊肉', p: 'yángròu', m: 'Thịt dê/cừu' }
+        ],
+        grammar: [
+          'A 替 B + Động từ + Tân ngữ: A làm gì hộ/thay B (他替我写作业 – Anh ấy làm bài tập hộ tôi).',
+          'A 给 B + Động từ + Tân ngữ: A làm gì cho B (我给他送饭 – Tôi đưa cơm cho anh ấy).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '现在是十二点，我饿了。', p: 'Xiànzài shì shíèr diǎn, wǒ è le.', m: 'Bây giờ 12 giờ rồi, tớ đói rồi.' },
+          { sp: 'B', h: '我也饿了，我们吃什么？', p: 'Wǒ yě è le, wǒmen chī shénme?', m: 'Tớ cũng đói rồi, chúng ta ăn gì?' },
+          { sp: 'A', h: '我今天不想做饭。', p: 'Wǒ jīntiān bù xiǎng zuò fàn.', m: 'Hôm nay tớ không muốn nấu cơm.' },
+          { sp: 'B', h: '这是一张名片，他替一个饭馆送外卖。', p: 'Zhè shì yì zhāng míngpiàn, tā tì yí gè fànguǎn sòng wàimài.', m: 'Đây là tấm danh thiếp, anh ấy giao đồ ăn cho một quán cơm.' }
+        ]
+      },
+      {
+        id: 'lo3-17', num: 17, title: 'Bài 17 (第十七课): 北京有一个很大的广场 (Běijīng yǒu yí gè hěn dà de guǎngchǎng - Bắc Kinh có một quảng trường rất to)',
+        vocab: [
+          { h: '城市', p: 'chéngshì', m: 'Thành phố' },
+          { h: '博物馆', p: 'bówùguǎn', m: 'Bảo tàng' },
+          { h: '广场', p: 'guǎngchǎng', m: 'Quảng trường' },
+          { h: '风筝', p: 'fēngzheng', m: 'Diều' },
+          { h: '那么', p: 'nàme', m: 'Như vậy, như thế' },
+          { h: '多', p: 'duō', m: 'Nhiều' },
+          { h: '展览', p: 'zhǎnlǎn', m: 'Triển lãm' },
+          { h: '北', p: 'běi', m: 'Bắc, phía Bắc' }
+        ],
+        grammar: [
+          'Phó từ + tính từ đơn âm tiết + 的 + trung tâm ngữ (我有很旧的书包 – Tôi có cặp sách rất cũ).',
+          'So sánh kém hơn: A 没有 B + 那么 + Tính từ (我没有你那么高 – Tớ không cao bằng cậu).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你去过北京吗？', p: 'Nǐ qù guò Běijīng ma?', m: 'Bạn đã từng đi Bắc Kinh chưa?' },
+          { sp: 'B', h: '我去过北京。', p: 'Wǒ qù guò Běijīng.', m: 'Tôi đã từng đi Bắc Kinh rồi.' },
+          { sp: 'A', h: '北京大吗？', p: 'Běijīng dà ma?', m: 'Bắc Kinh có lớn không?' },
+          { sp: 'B', h: '北京很大，我们的城市没有北京那么大。', p: 'Běijīng hěn dà, wǒmen de chéngshì méiyǒu Běijīng nàme dà.', m: 'Bắc Kinh rất lớn, thành phố chúng ta không lớn bằng Bắc Kinh.' }
+        ]
+      },
+      {
+        id: 'lo3-18', num: 18, title: 'Bài 18 (第十八课): 郊区没有污染 (Jiāoqū méiyǒu wūrǎn - Vùng ngoại ô không có ô nhiễm)',
+        vocab: [
+          { h: '郊区', p: 'jiāoqū', m: 'Ngoại ô' },
+          { h: '树木', p: 'shùmù', m: 'Cây cối' },
+          { h: '公共汽车', p: 'gōnggòngqìchē', m: 'Xe buýt' },
+          { h: '污染', p: 'wūrǎn', m: 'Ô nhiễm' },
+          { h: '空气', p: 'kōngqì', m: 'Không khí' },
+          { h: '绿色', p: 'lǜsè', m: 'Màu xanh lá cây' },
+          { h: '草', p: 'cǎo', m: 'Cỏ' },
+          { h: '安全', p: 'ānquán', m: 'An toàn' },
+          { h: '离', p: 'lí', m: 'Cách (khoảng cách)' }
+        ],
+        grammar: [
+          'Diễn đạt khoảng cách không gian bằng 离 (lí): Vị trí 1 + 离 + Vị trí 2 + khoảng cách.',
+          'Ví dụ: 我家离学校很近。(Nhà tôi cách trường học rất gần.)',
+          'Ví dụ: 你家离市中心远吗？(Nhà bạn cách trung tâm xa không?)'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你家在哪儿？', p: 'Nǐ jiā zài nǎr?', m: 'Nhà bạn ở đâu?' },
+          { sp: 'B', h: '我家在城市外边，在郊区。', p: 'Wǒ jiā zài chéngshì wàibian, zài jiāoqū.', m: 'Nhà tôi ở bên ngoài thành phố, ở ngoại ô.' },
+          { sp: 'A', h: '离市中心远吗？', p: 'Lí shìzhōngxīn yuǎn ma?', m: 'Cách trung tâm thành phố xa không?' },
+          { sp: 'B', h: '离市中心很远，我坐公共汽车去学校。', p: 'Lí shìzhōngxīn hěn yuǎn, wǒ zuò gōnggòngqìchē qù xuéxiào.', m: 'Cách trung tâm rất xa, tôi đi xe buýt đến trường.' }
+        ]
+      },
+      {
+        id: 'lo3-19', num: 19, title: 'Bài 19 (第十九课): 复习 (Fùxí - Ôn tập tổng hợp)',
+        vocab: [
+          { h: '送', p: 'sòng', m: 'Tặng, giao' },
+          { h: '树木', p: 'shùmù', m: 'Cây cối' },
+          { h: '空气', p: 'kōngqì', m: 'Không khí' },
+          { h: '博物馆', p: 'bówùguǎn', m: 'Bảo tàng' },
+          { h: '兼职', p: 'jiānzhí', m: 'Làm thêm' },
+          { h: '申请', p: 'shēnqǐng', m: 'Đơn xin' }
+        ],
+        grammar: [
+          'Ôn tập giới thiệu bản thân, hội thoại xin việc làm thêm (除了...以外), rủ đi ăn (名片, 外卖), so sánh 没有...那么... và khoảng cách 离.'
+        ],
+        dialogue: [
+          { sp: 'A', h: '你家离图书馆远吗？', p: 'Nǐ jiā lí túshūguǎn yuǎn ma?', m: 'Nhà bạn cách thư viện xa không?' },
+          { sp: 'B', h: '我家离图书馆很近。', p: 'Wǒ jiā lí túshūguǎn hěn jìn.', m: 'Nhà tôi cách thư viện rất gần.' }
+        ]
+      },
+      {
+        id: 'lo3-20', num: 20, title: 'Bài 20 (第二十课): 期末考试 (Qīmò kǎoshì - Kiểm tra cuối kỳ)',
+        vocab: [
+          { h: '月亮', p: 'yuèliang', m: 'Trăng' },
+          { h: '城市', p: 'chéngshì', m: 'Thành phố' },
+          { h: '公共汽车', p: 'gōnggòngqìchē', m: 'Xe buýt' },
+          { h: '展览', p: 'zhǎnlǎn', m: 'Triển lãm' },
+          { h: '郊区', p: 'jiāoqū', m: 'Ngoại ô' },
+          { h: '名片', p: 'míngpiàn', m: 'Danh thiếp' },
+          { h: '粽子', p: 'zòngzi', m: 'Bánh chưng' },
+          { h: '虽然', p: 'suīrán', m: 'Mặc dù' },
+          { h: '但是', p: 'dànshì', m: 'Nhưng' }
+        ],
+        grammar: [
+          'Bài kiểm tra cuối kỳ Sách Lộ 3 gồm 6 phần: (I) Nghe Đúng/Sai, (II) Điền từ vào chỗ trống, (III) Nối câu, (IV) Điền từ vào đoạn văn miêu tả nhà của Ann, (V) Hội thoại về Bắc Kinh, (VI) Tập viết chữ Hán (送, 树木, 月饼).'
+        ],
+        dialogue: [
+          { sp: 'A', h: '北京有很多博物馆吧？', p: 'Běijīng yǒu hěn duō bówùguǎn ba?', m: 'Bắc Kinh có nhiều bảo tàng lắm phải không?' },
+          { sp: 'B', h: '北京有六十多个博物馆。', p: 'Běijīng yǒu liùshí duō gè bówùguǎn.', m: 'Bắc Kinh có hơn 60 bảo tàng.' },
+          { sp: 'A', h: '我也想去北京！', p: 'Wǒ yě xiǎng qù Běijīng!', m: 'Tôi cũng muốn đi Bắc Kinh!' }
+        ]
+      }
+    ];
+
+    const BOOKS = {
+      lo1: { label: '📙 Sách Lộ 1 (25 bài)', short: 'Lộ 1', lessons: LO1_LESSONS, badge: 'bg-orange-100 text-orange-800 border-orange-200' },
+      lo2: { label: '📘 Sách Lộ 2 (20 bài)', short: 'Lộ 2', lessons: LO2_LESSONS, badge: 'bg-sky-100 text-sky-800 border-sky-200' },
+      lo3: { label: '📗 Sách Lộ 3 (20 bài)', short: 'Lộ 3', lessons: LO3_LESSONS, badge: 'bg-emerald-100 text-emerald-800 border-emerald-200' }
+    };
+
+    function getVocabPool(scope = 'all') {
+      const list = [];
+      const sources = scope === 'all' ? ['lo1', 'lo2', 'lo3'] : [scope];
+      const seen = new Set();
+      sources.forEach(bookKey => {
+        BOOKS[bookKey].lessons.forEach(les => {
+          les.vocab.forEach(v => {
+            const key = `${bookKey}|${v.h}|${v.m}`;
+            if (!seen.has(key)) {
+              seen.add(key);
+              list.push({ ...v, book: bookKey, lessonTitle: `Bài ${les.num}`, id: key });
+            }
+          });
+        });
+      });
+      return list;
+    }
+
+    // =========================================================================
+    // 4. LOCALSTORAGE STATE & PROFILE
+    // =========================================================================
+    const STORAGE_KEY = 'kimtrang_chinese_app_v3';
+    let state = loadState();
+
+    function defaultState() {
+      return {
+        name: 'Bạn nhỏ Panda',
+        streak: 1,
+        lastDate: new Date().toISOString().slice(0, 10),
+        stars: 0,
+        completedLessons: {},
+        masteredCards: {},
+        activeTab: 'lo3',
+        selectedLesson: { lo1: 'lo1-1', lo2: 'lo2-1', lo3: 'lo3-1' },
+        flashScope: 'lo3',
+        flashShowPinyin: true,
+        flashIndex: 0,
+        gameScope: 'lo3',
+        activeGame: 'runner'
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const s = { ...defaultState(), ...parsed };
+        const today = new Date().toISOString().slice(0, 10);
+        if (s.lastDate !== today) {
+          const prev = new Date(s.lastDate);
+          const now = new Date(today);
+          const diffDays = Math.round((now - prev) / 86400000);
+          s.streak = diffDays === 1 ? (s.streak || 1) + 1 : 1;
+          s.lastDate = today;
+        }
+        return s;
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+      updateHeaderUI();
+    }
+
+    function getRank(stars) {
+      if (stars >= 200) return { name: 'Đại Sư Panda', emoji: '👑' };
+      if (stars >= 100) return { name: 'Học Giả', emoji: '🏆' };
+      if (stars >= 50) return { name: 'Thám Hiểm', emoji: '🚀' };
+      if (stars >= 20) return { name: 'Chồi Non', emoji: '🌿' };
+      return { name: 'Mầm Non', emoji: '🌱' };
+    }
+
+    function updateHeaderUI() {
+      const logoEl = document.getElementById('headerPandaLogo');
+      const avatarEl = document.getElementById('profilePandaAvatar');
+      if (logoEl) logoEl.innerHTML = getPandaSVG({ size: 54 });
+      if (avatarEl) avatarEl.innerHTML = getPandaSVG({ size: 32 });
+      document.getElementById('studentNameDisplay').textContent = state.name;
+      document.getElementById('streakDisplay').textContent = state.streak;
+      document.getElementById('starsDisplay').textContent = state.stars;
+      const r = getRank(state.stars);
+      document.getElementById('rankDisplay').textContent = r.name;
+      document.getElementById('rankEmoji').textContent = r.emoji;
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === state.activeTab;
+        btn.className = `tab-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-sm transition cursor-pointer ${
+          isActive
+            ? 'bg-emerald-600 text-white shadow-md shadow-emerald-200'
+            : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200/70'
+        }`;
+      });
+    }
+
+    function addStars(n, reason = '') {
+      state.stars += n;
+      saveState();
+      showToast(`+${n} ⭐ ${reason}`);
+    }
+
+    function openRenameModal() {
+      const m = document.getElementById('renameModal');
+      const input = document.getElementById('renameInput');
+      input.value = state.name;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      setTimeout(() => input.focus(), 50);
+    }
+    function closeRenameModal() {
+      const m = document.getElementById('renameModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function saveStudentName() {
+      const val = document.getElementById('renameInput').value.trim();
+      if (!val) return showToast('Vui lòng nhập tên hợp lệ!', 'warn');
+      state.name = val;
+      saveState();
+      closeRenameModal();
+      showToast(`Chào mừng ${val}!`);
+    }
+
+    // =========================================================================
+    // 5. TAB ROUTER
+    // =========================================================================
+    function switchTab(tab) {
+      stopActiveGameLoop();
+      state.activeTab = tab;
+      saveState();
+      renderMain();
+    }
+
+    function renderMain() {
+      const main = document.getElementById('mainContent');
+      if (state.activeTab === 'lo1' || state.activeTab === 'lo2' || state.activeTab === 'lo3') {
+        main.innerHTML = renderBookView(state.activeTab);
+        renderQuizForCurrentLesson(state.activeTab);
+      } else if (state.activeTab === 'flashcards') {
+        main.innerHTML = renderFlashcardHub();
+      } else if (state.activeTab === 'games') {
+        main.innerHTML = renderGamesHub();
+        initSelectedGame();
+      }
+    }
+
+    // =========================================================================
+    // 6. TEXTBOOK VIEW (LỘ 1 / LỘ 2 / LỘ 3)
+    // =========================================================================
+    function renderBookView(bookKey) {
+      const book = BOOKS[bookKey];
+      const currentId = state.selectedLesson[bookKey] || book.lessons[0].id;
+      const lesson = book.lessons.find(l => l.id === currentId) || book.lessons[0];
+      const completedCount = book.lessons.filter(l => state.completedLessons[l.id]).length;
+      const pct = Math.round((completedCount / book.lessons.length) * 100);
+      const isDone = !!state.completedLessons[lesson.id];
+
+      const lo1Banner = bookKey === 'lo1' ? `
+        <div class="mb-4 flex flex-wrap items-center gap-2 bg-white/95 border border-emerald-200 rounded-3xl p-2.5 shadow-sm">
+          <button onclick="setLo1SubView('lessons')" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition ${lo1SubView === 'lessons' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'}">
+            📚 Danh sách 25 bài học
+          </button>
+          <button onclick="setLo1SubView('pronunciation')" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition ${lo1SubView === 'pronunciation' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'}">
+            🎵 Bảng Phát Âm (Thanh mẫu • Vận mẫu • Thanh điệu)
+          </button>
+        </div>
+      ` : '';
+
+      if (bookKey === 'lo1' && lo1SubView === 'pronunciation') {
+        return lo1Banner + renderPronunciationBoard();
+      }
+
+      return lo1Banner + `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <aside class="lg:col-span-4 xl:col-span-3 bg-white/90 rounded-3xl border border-emerald-200 shadow-sm p-4 max-h-[75vh] flex flex-col">
+            <div class="mb-3">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-extrabold text-emerald-900 text-sm">${book.label}</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-full border ${book.badge}">${completedCount}/${book.lessons.length}</span>
+              </div>
+              <div class="w-full h-2.5 bg-emerald-100 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all" style="width:${pct}%"></div>
+              </div>
+              <p class="text-[11px] text-emerald-700 mt-1 font-medium">Tiến độ: ${pct}% hoàn thành</p>
+            </div>
+            <div class="overflow-y-auto space-y-1.5 pr-1 flex-1">
+              ${book.lessons.map(l => {
+                const active = l.id === lesson.id;
+                const done = !!state.completedLessons[l.id];
+                return `
+                  <button onclick="selectLesson('${bookKey}','${l.id}')" class="w-full text-left px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition flex items-start gap-2 border ${
+                    active
+                      ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
+                      : done
+                        ? 'bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100'
+                        : 'bg-white text-emerald-800 border-transparent hover:bg-emerald-50'
+                  }">
+                    <span class="shrink-0 mt-0.5">${done ? '✅' : active ? '📖' : '📄'}</span>
+                    <span class="line-clamp-2">${l.title}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </aside>
+
+          <section class="lg:col-span-8 xl:col-span-9 space-y-5">
+            <div class="bg-white/95 rounded-3xl border border-emerald-200 shadow-sm p-5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full border mb-2 ${book.badge}">${book.short} • Bài ${lesson.num}</span>
+                  <h2 class="text-lg sm:text-xl font-black text-emerald-950 leading-snug">${lesson.title}</h2>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  ${isDone ? `
+                    <button onclick="resetLesson('${lesson.id}','${bookKey}')" class="px-3.5 py-2 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-xs">
+                      🔄 Làm lại bài này
+                    </button>
+                  ` : `
+                    <button onclick="markLessonComplete('${lesson.id}','${bookKey}')" class="px-4 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs btn-game">
+                      ✅ Đánh dấu hoàn thành (+10⭐)
+                    </button>
+                  `}
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white/95 rounded-3xl border border-emerald-200 shadow-sm p-5">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-extrabold text-emerald-900">📚 Từ vựng (${lesson.vocab.length} từ)</h3>
+                <button onclick="quickStudyBook('${bookKey}')" class="text-xs font-bold text-emerald-700 hover:underline">Mở Flashcard ${book.short} →</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+                ${lesson.vocab.map(v => `
+                  <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-100 hover:border-emerald-300 transition">
+                    <div>
+                      <div class="hanzi text-2xl font-black text-emerald-950">${v.h}</div>
+                      <div class="text-xs font-bold text-emerald-600">${v.p}</div>
+                      <div class="text-sm font-medium text-emerald-900 mt-0.5">${v.m}</div>
+                    </div>
+                    <button onclick="speakChinese('${v.h.replace(/'/g, '')}')" class="w-10 h-10 rounded-full bg-white border border-emerald-200 hover:bg-emerald-600 hover:text-white text-emerald-700 flex items-center justify-center transition shrink-0" title="Nghe phát âm">
+                      <i class="fa-solid fa-volume-high text-sm"></i>
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="bg-white/95 rounded-3xl border border-emerald-200 shadow-sm p-5">
+              <h3 class="text-base font-extrabold text-emerald-900 mb-3">📝 Ngữ pháp & Quy tắc quan trọng</h3>
+              <ul class="space-y-2.5">
+                ${lesson.grammar.map(g => `
+                  <li class="flex items-start gap-2.5 text-sm text-emerald-900 bg-teal-50/70 border border-teal-100 rounded-2xl p-3">
+                    <span class="text-emerald-600 font-black mt-0.5">•</span>
+                    <span>${g}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="bg-white/95 rounded-3xl border border-emerald-200 shadow-sm p-5">
+              <h3 class="text-base font-extrabold text-emerald-900 mb-3">💬 Hội thoại mẫu</h3>
+              <div class="space-y-2.5">
+                ${lesson.dialogue.map(d => `
+                  <div class="flex items-start justify-between gap-3 p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-100">
+                    <div>
+                      <span class="inline-block px-2 py-0.5 rounded-lg bg-emerald-600 text-white text-xs font-bold mr-2">${d.sp}</span>
+                      <span class="hanzi text-lg font-bold text-emerald-950">${d.h}</span>
+                      <div class="text-xs font-semibold text-emerald-600 mt-1">${d.p}</div>
+                      <div class="text-sm text-emerald-800">${d.m}</div>
+                    </div>
+                    <button onclick="speakChinese('${d.h.replace(/'/g, '')}')" class="w-9 h-9 rounded-full bg-white border border-emerald-200 hover:bg-emerald-600 hover:text-white text-emerald-700 flex items-center justify-center transition shrink-0">
+                      <i class="fa-solid fa-volume-high text-xs"></i>
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="bg-white/95 rounded-3xl border border-emerald-200 shadow-sm p-5">
+              <h3 class="text-base font-extrabold text-emerald-900 mb-3">🎯 Bài tập nhanh</h3>
+              <div id="lessonQuizArea"></div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function selectLesson(bookKey, lessonId) {
+      state.selectedLesson[bookKey] = lessonId;
+      if (bookKey === 'lo1') lo1SubView = 'lessons';
+      saveState();
+      renderMain();
+    }
+
+    function setLo1SubView(view) { lo1SubView = view; renderMain(); }
+    function setToneVowel(v) { selectedToneVowel = v; renderMain(); }
+    function playToneDemo(char, toneNum) { activeToneHighlight = toneNum; speakChinese(char, 0.78); renderMain(); }
+
+    function markLessonComplete(lessonId, bookKey) {
+      state.completedLessons[lessonId] = true;
+      addStars(10, 'Hoàn thành bài học!');
+      saveState();
+      renderMain();
+    }
+
+    function resetLesson(lessonId, bookKey) {
+      delete state.completedLessons[lessonId];
+      saveState();
+      showToast('Đã đặt lại bài học để làm lại!');
+      renderMain();
+    }
+
+    function quickStudyBook(bookKey) {
+      state.flashScope = bookKey;
+      state.flashIndex = 0;
+      isFlipped = false;
+      refreshFlashList(false);
+      switchTab('flashcards');
+    }
+
+    function renderQuizForCurrentLesson(bookKey) {
+      const container = document.getElementById('lessonQuizArea');
+      if (!container) return;
+      const book = BOOKS[bookKey];
+      if (!book) return;
+      const currentId = state.selectedLesson[bookKey] || book.lessons[0].id;
+      const lesson = book.lessons.find(l => l.id === currentId) || book.lessons[0];
+      const pool = lesson.vocab && lesson.vocab.length >= 4 ? lesson.vocab : getVocabPool(bookKey);
+      if (!pool || pool.length === 0) {
+        container.innerHTML = `<p class="text-sm text-emerald-700">Chưa có câu hỏi cho bài này.</p>`;
+        return;
+      }
+
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      const opts = [target];
+      const fallbackPool = getVocabPool(bookKey);
+      while (opts.length < 4 && (pool.length >= 4 || fallbackPool.length >= 4)) {
+        const src = pool.length >= 4 ? pool : fallbackPool;
+        const c = src[Math.floor(Math.random() * src.length)];
+        if (!opts.some(o => o.m === c.m)) opts.push(c);
+      }
+      opts.sort(() => Math.random() - 0.5);
+
+      container.innerHTML = `
+        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <div class="text-xs font-bold text-emerald-700 uppercase">Chọn nghĩa đúng cho từ sau:</div>
+              <div class="flex items-center gap-3 mt-1">
+                <span class="hanzi text-3xl font-black text-emerald-950">${target.h}</span>
+                <span class="text-sm font-bold text-emerald-600">${target.p}</span>
+                <button onclick="speakChinese('${target.h.replace(/'/g, '')}')" class="w-8 h-8 rounded-full bg-white border border-emerald-200 hover:bg-emerald-600 hover:text-white text-emerald-700 flex items-center justify-center transition" title="Nghe phát âm">
+                  <i class="fa-solid fa-volume-high text-xs"></i>
+                </button>
+              </div>
+            </div>
+            <button onclick="renderQuizForCurrentLesson('${bookKey}')" class="self-start sm:self-auto px-3 py-1.5 rounded-xl bg-white border border-emerald-200 hover:bg-emerald-100 text-xs font-bold text-emerald-800">
+              🔄 Câu khác
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${opts.map(o => `
+              <button onclick="checkQuizAnswer(this, ${o.m === target.m}, '${bookKey}')" class="px-4 py-3 rounded-2xl bg-white border-2 border-emerald-200 hover:border-emerald-500 font-bold text-sm text-emerald-900 text-left transition">
+                ${o.m}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPronunciationBoard() {
+      const vowels = TONE_VOWELS[selectedToneVowel] || TONE_VOWELS.a;
+      const toneMeta = [
+        { num: 1, label: 'Thanh 1 (5→5)', desc: 'Ngang, cao, đều, kéo dài', path: 'M15 15 L105 15', color: '#10b981' },
+        { num: 2, label: 'Thanh 2 (3→5)', desc: 'Đọc vút lên cao như dấu sắc', path: 'M15 48 L105 15', color: '#0ea5e9' },
+        { num: 3, label: 'Thanh 3 (2→1→4)', desc: 'Hạ xuống thấp rồi kéo lên như hỏi/nặng', path: 'M15 62 L52 80 L105 28', color: '#f59e0b' },
+        { num: 4, label: 'Thanh 4 (5→1)', desc: 'Đọc dứt khoát từ cao xuống thấp', path: 'M15 15 L105 80', color: '#ef4444' },
+        { num: 5, label: 'Thanh nhẹ', desc: 'Đọc ngắn, nhẹ và lướt nhanh', path: 'M48 48 L72 48', color: '#6b7280' }
+      ];
+
+      return `
+        <div class="space-y-6">
+          <section class="bg-white/95 rounded-3xl border border-emerald-200 shadow-sm p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-lg font-black text-emerald-950">🎼 Thanh Điệu (4 Thanh Cơ Bản + Thanh Nhẹ)</h2>
+                <p class="text-xs text-emerald-700 font-medium">Biểu đồ cao độ thang 1–5 chuẩn giáo trình Lộ 1. Nhấn vào từng nguyên âm và thanh điệu để nghe phát âm!</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${Object.keys(TONE_VOWELS).map(v => `
+                  <button onclick="setToneVowel('${v}')" class="w-9 h-9 rounded-xl font-black text-sm border transition ${selectedToneVowel === v ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100'}">${v}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+              ${toneMeta.map((t, idx) => {
+                const ch = vowels[idx];
+                const isAct = activeToneHighlight === t.num;
+                return `
+                  <button onclick="playToneDemo('${ch}', ${t.num})" class="text-left p-3.5 rounded-2xl border-2 transition ${isAct ? 'bg-emerald-50 border-emerald-500 shadow-sm' : 'bg-white border-emerald-100 hover:border-emerald-300'}">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-2xl font-black text-emerald-950">${ch}</span>
+                      <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">🔊 Nghe</span>
+                    </div>
+                    <svg viewBox="0 0 120 92" class="w-full h-16 bg-emerald-50/50 rounded-xl border border-emerald-100 mb-2">
+                      <line x1="12" y1="15" x2="108" y2="15" stroke="#d1fae5" stroke-dasharray="3"/>
+                      <line x1="12" y1="48" x2="108" y2="48" stroke="#d1fae5" stroke-dasharray="3"/>
+                      <line x1="12" y1="80" x2="108" y2="80" stroke="#d1fae5" stroke-dasharray="3"/>
+                      <path d="${t.path}" fill="none" stroke="${t.color}" stroke-width="${isAct ? '6' : '4'}" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="text-xs font-extrabold text-emerald-900">${t.label}</div>
+                    <div class="text-[11px] text-emerald-700 leading-snug mt-0.5">${t.desc}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="mt-4 bg-amber-50 border border-amber-200 rounded-2xl p-4">
+              <h3 class="text-sm font-extrabold text-amber-900 mb-2">⚡ Biến điệu đặc biệt (Bài 9 – Lộ 1)</h3>
+              <ul class="text-xs sm:text-sm text-amber-900/90 space-y-1.5">
+                <li>• <strong>2 thanh 3 đi liền nhau (3 + 3 → 2 + 3):</strong> 你好 (nǐ hǎo → đọc thành <strong>ní hǎo</strong>).</li>
+                <li>• <strong>Biến điệu của 不 (bù):</strong> Trước thanh 1, 2, 3 đọc <strong>bù</strong>; trước thanh 4 đọc <strong>bú</strong> (不是 <strong>búshì</strong>, 不去 <strong>búqù</strong>).</li>
+                <li>• <strong>Biến điệu của 一 (yī):</strong> Đếm số đọc <strong>yī</strong>; trước thanh 4 đọc <strong>yí</strong> (一个 <strong>yígè</strong>); trước thanh 1, 2, 3 đọc <strong>yì</strong> (一朵花 <strong>yì duǒ huā</strong>).</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="bg-white/95 rounded-3xl border border-emerald-200 shadow-sm p-5">
+            <h2 class="text-lg font-black text-emerald-950 mb-1">🗣️ Bảng Thanh Mẫu (21 âm đầu)</h2>
+            <p class="text-xs text-emerald-700 font-medium mb-4">Mỗi thẻ gồm cách đặt môi/lưỡi, lưu ý bật hơi, hình ảnh minh họa từ ví dụ SGK Lộ 1 và nút nghe phát âm.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${INITIALS_DATA.map(it => `
+                <div class="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-100 hover:border-emerald-300 transition flex flex-col justify-between gap-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-11 h-11 rounded-2xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center shrink-0">${it.py}</span>
+                      <div>
+                        <div class="text-[11px] font-bold text-emerald-700">${it.group}</div>
+                        <div class="text-xs font-semibold text-emerald-950 mt-0.5 leading-snug">${it.tip}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between pt-2 border-t border-emerald-200/60">
+                    <div class="flex items-center gap-2 text-xs">
+                      <span class="text-xl">${it.icon}</span>
+                      <span><strong class="hanzi text-emerald-950">${it.ex}</strong> (${it.exPy}) – ${it.exM}</span>
+                    </div>
+                    <button onclick="speakChinese('${it.ex}', 0.8)" class="w-8 h-8 rounded-full bg-white border border-emerald-200 hover:bg-emerald-600 hover:text-white text-emerald-700 flex items-center justify-center shrink-0 transition" title="Nghe ví dụ">
+                      <i class="fa-solid fa-volume-high text-[11px]"></i>
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <section class="bg-white/95 rounded-3xl border border-emerald-200 shadow-sm p-5">
+            <h2 class="text-lg font-black text-emerald-950 mb-1">👄 Bảng Vận Mẫu (Đơn • Kép • Mũi)</h2>
+            <p class="text-xs text-emerald-700 font-medium mb-4">Kèm minh họa khẩu hình miệng SVG, hướng dẫn đọc tiếng Việt, từ ví dụ SGK Lộ 1 và nút nghe zh-CN.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${FINALS_DATA.map(fn => `
+                <div class="p-3.5 rounded-2xl bg-teal-50/60 border border-teal-100 hover:border-teal-300 transition flex items-start gap-3">
+                  ${getMouthSVG(fn.mouth)}
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-1.5">
+                        <span class="font-black text-lg text-emerald-950">${fn.py}</span>
+                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-white border border-teal-200 text-teal-700">${fn.kind}</span>
+                      </div>
+                      <button onclick="speakChinese('${fn.ex}', 0.8)" class="w-7 h-7 rounded-full bg-white border border-teal-200 hover:bg-emerald-600 hover:text-white text-emerald-700 flex items-center justify-center shrink-0 transition" title="Nghe ví dụ">
+                        <i class="fa-solid fa-volume-high text-[10px]"></i>
+                      </button>
+                    </div>
+                    <p class="text-xs text-emerald-900 mt-1 leading-snug">${fn.tip}</p>
+                    <p class="text-[11px] text-emerald-700 font-semibold mt-1">VD: <span class="hanzi">${fn.ex}</span> (${fn.exPy}) – ${fn.exM}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function checkQuizAnswer(btn, correct, bookKey) {
+      if (correct) {
+        btn.className = 'px-4 py-3 rounded-2xl bg-emerald-600 border-2 border-emerald-700 font-bold text-sm text-white text-left';
+        addStars(3, 'Trả lời đúng!');
+        setTimeout(() => renderQuizForCurrentLesson(bookKey), 900);
+      } else {
+        btn.className = 'px-4 py-3 rounded-2xl bg-rose-100 border-2 border-rose-400 font-bold text-sm text-rose-800 text-left';
+        showToast('Chưa đúng rồi, thử lại nhé!', 'warn');
+      }
+    }
+
+    // =========================================================================
+    // 7. DEDICATED FLASHCARD REVIEW HUB (3D FLIP)
+    // =========================================================================
+    let flashCardsList = [];
+    let isFlipped = false;
+
+    function refreshFlashList(shuffle = false) {
+      flashCardsList = getVocabPool(state.flashScope);
+      if (shuffle) {
+        flashCardsList.sort(() => Math.random() - 0.5);
+        state.flashIndex = 0;
+        showToast('Đã xáo trộn bộ thẻ!');
+      }
+      if (state.flashIndex >= flashCardsList.length) state.flashIndex = 0;
+    }
+
+    function renderFlashcardHub() {
+      if (flashCardsList.length === 0) refreshFlashList(false);
+      const card = flashCardsList[state.flashIndex] || { h: '你好', p: 'nǐhǎo', m: 'Xin chào', book: 'lo1', id: 'default' };
+      const masteredCount = flashCardsList.filter(c => state.masteredCards[c.id]).length;
+      const isMastered = !!state.masteredCards[card.id];
+
+      return `
+        <div class="max-w-3xl mx-auto space-y-5">
+          <div class="bg-white/95 rounded-3xl border border-emerald-200 shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-extrabold uppercase text-emerald-700 mr-1">Phạm vi:</span>
+              ${['lo1', 'lo2', 'lo3', 'all'].map(sc => {
+                const label = sc === 'all' ? 'Tất cả' : BOOKS[sc].short;
+                const active = state.flashScope === sc;
+                return `<button onclick="setFlashScope('${sc}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${active ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'}">${label}</button>`;
+              }).join('')}
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button onclick="toggleFlashPinyin()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-50 border border-teal-200 text-teal-800 hover:bg-teal-100">
+                ${state.flashShowPinyin ? '👁️ Ẩn Pinyin' : '👁️ Hiện Pinyin'}
+              </button>
+              <button onclick="shuffleFlashcards()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 border border-amber-200 text-amber-800 hover:bg-amber-100">
+                🔀 Trộn thẻ
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs font-bold text-emerald-800 px-1">
+            <span>Thẻ ${state.flashIndex + 1} / ${flashCardsList.length}</span>
+            <span>Đã thuộc: ${masteredCount} / ${flashCardsList.length} thẻ ✅</span>
+          </div>
+
+          <div class="perspective-1000 w-full h-72 sm:h-80 cursor-pointer" onclick="flipCard()">
+            <div id="flashcardInner" class="relative w-full h-full transform-style-3d ${isFlipped ? 'rotate-y-180' : ''}">
+              <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border-2 border-emerald-300 shadow-lg flex flex-col items-center justify-center p-6 text-center">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 mb-3">${BOOKS[card.book]?.short || 'Lộ 3'} • Nhấn để lật</span>
+                <div class="hanzi text-6xl sm:text-7xl font-black text-emerald-950 mb-3">${card.h}</div>
+                ${state.flashShowPinyin ? `<div class="text-xl font-bold text-emerald-600">${card.p}</div>` : `<div class="text-sm text-emerald-400 italic">(Đang ẩn Pinyin)</div>`}
+                <button onclick="event.stopPropagation(); speakChinese('${card.h}')" class="mt-5 px-4 py-2 rounded-full bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 border border-emerald-200 font-bold text-xs transition flex items-center gap-2">
+                  <i class="fa-solid fa-volume-high"></i> Nghe phát âm
+                </button>
+              </div>
+              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-3xl border-2 border-emerald-700 shadow-lg flex flex-col items-center justify-center p-6 text-center">
+                <span class="text-xs font-bold uppercase tracking-wider opacity-80 mb-2">Nghĩa tiếng Việt</span>
+                <div class="text-3xl sm:text-4xl font-black mb-2">${card.m}</div>
+                <div class="hanzi text-xl opacity-90">${card.h} (${card.p})</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <button onclick="prevFlash()" class="px-5 py-3 rounded-2xl bg-white border border-emerald-200 hover:bg-emerald-50 font-bold text-sm text-emerald-900 btn-game">
+              ← Trước
+            </button>
+            <button onclick="toggleMastered('${card.id}')" class="px-6 py-3 rounded-2xl font-bold text-sm btn-game ${isMastered ? 'bg-amber-400 text-amber-950 border border-amber-500' : 'bg-emerald-600 text-white hover:bg-emerald-700'}">
+              ${isMastered ? '✅ Đã thuộc' : '⭐ Đánh dấu đã thuộc'}
+            </button>
+            <button onclick="nextFlash()" class="px-5 py-3 rounded-2xl bg-white border border-emerald-200 hover:bg-emerald-50 font-bold text-sm text-emerald-900 btn-game">
+              Sau →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function setFlashScope(scope) {
+      state.flashScope = scope;
+      state.flashIndex = 0;
+      isFlipped = false;
+      refreshFlashList(false);
+      saveState();
+      renderMain();
+    }
+    function toggleFlashPinyin() { state.flashShowPinyin = !state.flashShowPinyin; saveState(); renderMain(); }
+    function shuffleFlashcards() { isFlipped = false; refreshFlashList(true); renderMain(); }
+    function flipCard() {
+      isFlipped = !isFlipped;
+      const el = document.getElementById('flashcardInner');
+      if (el) el.classList.toggle('rotate-y-180', isFlipped);
+    }
+    function nextFlash() { isFlipped = false; state.flashIndex = (state.flashIndex + 1) % flashCardsList.length; renderMain(); }
+    function prevFlash() { isFlipped = false; state.flashIndex = (state.flashIndex - 1 + flashCardsList.length) % flashCardsList.length; renderMain(); }
+    function toggleMastered(id) {
+      if (state.masteredCards[id]) delete state.masteredCards[id];
+      else {
+        state.masteredCards[id] = true;
+        addStars(2, 'Đã thuộc thêm 1 từ!');
+      }
+      saveState();
+      renderMain();
+    }
+
+    // =========================================================================
+    // 8. 4 MINI-GAMES HUB
+    // =========================================================================
+    let gameLoopId = null;
+
+    function stopActiveGameLoop() {
+      if (gameLoopId) {
+        cancelAnimationFrame(gameLoopId);
+        gameLoopId = null;
+      }
+    }
+
+    function renderGamesHub() {
+      const games = [
+        { id: 'runner', name: '🐼 Gấu Trúc Chạy Bộ', desc: 'Chọn đúng nghĩa tiếng Việt để Panda nhảy qua chướng ngại vật!' },
+        { id: 'fishing', name: '🎣 Câu Cá Hán Ngữ', desc: 'Nhấn nhanh chú cá mang chữ Hán đúng nghĩa!' },
+        { id: 'slice', name: '🍉 Chém Hoa Quả', desc: 'Chạm/click vào quả mang từ vựng đúng trước khi rơi!' },
+        { id: 'memory', name: '🃏 Lật Thẻ Trí Nhớ', desc: 'Ghép cặp chữ Hán với nghĩa tiếng Việt tương ứng!' }
+      ];
+      return `
+        <div class="space-y-5">
+          <div class="bg-white/95 rounded-3xl border border-emerald-200 shadow-sm p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-lg font-black text-emerald-950">🎮 Khu vui chơi 4 Mini-Games</h2>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-extrabold uppercase text-emerald-700">Nguồn từ vựng:</span>
+                ${['lo1', 'lo2', 'lo3', 'all'].map(sc => {
+                  const label = sc === 'all' ? 'Tất cả (Lộ 1-3)' : BOOKS[sc].short;
+                  const active = state.gameScope === sc;
+                  return `<button onclick="setGameScope('${sc}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${active ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'}">${label}</button>`;
+                }).join('')}
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              ${games.map(g => {
+                const active = state.activeGame === g.id;
+                return `
+                  <button onclick="selectGame('${g.id}')" class="text-left p-3.5 rounded-2xl border-2 transition ${active ? 'bg-emerald-600 text-white border-emerald-700 shadow-md' : 'bg-emerald-50/70 text-emerald-900 border-emerald-100 hover:border-emerald-300'}">
+                    <div class="font-extrabold text-sm">${g.name}</div>
+                    <div class="text-[11px] mt-1 ${active ? 'text-emerald-100' : 'text-emerald-700'}">${g.desc}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div id="gameStage" class="bg-white/95 rounded-3xl border border-emerald-200 shadow-sm p-5 min-h-[340px]"></div>
+        </div>
+      `;
+    }
+
+    function setGameScope(scope) { state.gameScope = scope; saveState(); renderMain(); }
+    function selectGame(gameId) { stopActiveGameLoop(); state.activeGame = gameId; saveState(); renderMain(); }
+
+    function initSelectedGame() {
+      const stage = document.getElementById('gameStage');
+      if (!stage) return;
+      const pool = getVocabPool(state.gameScope);
+      if (state.activeGame === 'runner') renderQuizActionGame(stage, pool, '🐼 Gấu Trúc Chạy Bộ', 'bg-gradient-to-r from-emerald-50 to-lime-50', '🏃');
+      else if (state.activeGame === 'fishing') renderQuizActionGame(stage, pool, '🎣 Câu Cá Hán Ngữ', 'bg-gradient-to-r from-sky-50 to-cyan-50', '🐟');
+      else if (state.activeGame === 'slice') renderSliceGame(stage, pool);
+      else if (state.activeGame === 'memory') renderMemoryGame(stage, pool);
+    }
+
+    function renderQuizActionGame(stage, pool, title, bgClass, icon) {
+      let score = 0;
+      const isRunner = title.includes('Gấu Trúc');
+      function nextRound() {
+        const target = pool[Math.floor(Math.random() * pool.length)];
+        const opts = [target];
+        while (opts.length < 4 && pool.length >= 4) {
+          const c = pool[Math.floor(Math.random() * pool.length)];
+          if (!opts.some(o => o.m === c.m)) opts.push(c);
+        }
+        opts.sort(() => Math.random() - 0.5);
+
+        stage.innerHTML = `
+          <div class="rounded-2xl p-5 border border-emerald-200 ${bgClass}">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-black text-emerald-950 text-base">${title}</h3>
+              <span class="px-3 py-1 rounded-full bg-white border border-emerald-200 text-xs font-extrabold text-emerald-800">Điểm: ${score}</span>
+            </div>
+            <div class="text-center py-4">
+              <div class="flex justify-center mb-2">${isRunner ? getPandaSVG({ size: 84, animated: true }) : `<span class="text-5xl">${icon}</span>`}</div>
+              <div class="hanzi text-4xl font-black text-emerald-950">${target.h}</div>
+              <div class="text-sm font-bold text-emerald-600 mt-1">${target.p}</div>
+              <button onclick="speakChinese('${target.h}')" class="mt-2 px-3 py-1 rounded-full bg-white border border-emerald-200 text-xs font-bold text-emerald-700 hover:bg-emerald-600 hover:text-white transition">
+                🔊 Nghe
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+              ${opts.map(o => `
+                <button data-ok="${o.m === target.m}" class="game-opt px-4 py-3.5 rounded-2xl bg-white border-2 border-emerald-200 hover:border-emerald-500 font-bold text-sm text-emerald-900 btn-game">
+                  ${o.m}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        stage.querySelectorAll('.game-opt').forEach(btn => {
+          btn.onclick = () => {
+            if (btn.dataset.ok === 'true') {
+              score += 10;
+              addStars(2, 'Chuẩn xác!');
+              nextRound();
+            } else {
+              btn.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-800');
+              showToast('Sai mất rồi, chọn lại nhé!', 'warn');
+            }
+          };
+        });
+      }
+      nextRound();
+    }
+
+    function renderSliceGame(stage, pool) {
+      let score = 0;
+      const fruits = ['🍉', '🍎', '🍊', '🍓', '🍑', '🍍'];
+      function nextRound() {
+        const target = pool[Math.floor(Math.random() * pool.length)];
+        const opts = [target];
+        while (opts.length < 4 && pool.length >= 4) {
+          const c = pool[Math.floor(Math.random() * pool.length)];
+          if (!opts.some(o => o.h === c.h)) opts.push(c);
+        }
+        opts.sort(() => Math.random() - 0.5);
+
+        stage.innerHTML = `
+          <div class="rounded-2xl p-5 border border-emerald-200 bg-gradient-to-br from-rose-50 to-amber-50">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-black text-emerald-950 text-base">🍉 Chém Hoa Quả</h3>
+              <span class="px-3 py-1 rounded-full bg-white border border-emerald-200 text-xs font-extrabold text-emerald-800">Điểm: ${score}</span>
+            </div>
+            <div class="text-center mb-4">
+              <p class="text-xs font-bold text-emerald-700 uppercase">Chém quả mang nghĩa:</p>
+              <div class="text-2xl font-black text-emerald-950 mt-1">${target.m}</div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              ${opts.map((o, idx) => `
+                <button data-ok="${o.h === target.h}" class="slice-btn p-5 rounded-3xl bg-white border-2 border-amber-200 hover:border-rose-400 hover:scale-[1.02] transition flex flex-col items-center justify-center shadow-sm">
+                  <span class="text-4xl mb-1">${fruits[idx % fruits.length]}</span>
+                  <span class="hanzi text-2xl font-black text-emerald-950">${o.h}</span>
+                  <span class="text-xs font-bold text-emerald-600">${o.p}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        stage.querySelectorAll('.slice-btn').forEach(btn => {
+          btn.onclick = () => {
+            if (btn.dataset.ok === 'true') {
+              score += 10;
+              speakChinese(target.h);
+              addStars(2, 'Chém trúng rồi!');
+              nextRound();
+            } else {
+              btn.classList.add('bg-rose-100', 'border-rose-400');
+              showToast('Chém nhầm quả rồi!', 'warn');
+            }
+          };
+        });
+      }
+      nextRound();
+    }
+
+    function renderMemoryGame(stage, pool) {
+      const sample = [...pool].sort(() => Math.random() - 0.5).slice(0, 6);
+      const cards = [];
+      sample.forEach((v, idx) => {
+        cards.push({ id: `h-${idx}`, pair: idx, text: v.h, sub: v.p, isHanzi: true, matched: false });
+        cards.push({ id: `m-${idx}`, pair: idx, text: v.m, sub: '', isHanzi: false, matched: false });
+      });
+      cards.sort(() => Math.random() - 0.5);
+      let open = [];
+      let lock = false;
+
+      function draw() {
+        const done = cards.every(c => c.matched);
+        stage.innerHTML = `
+          <div class="rounded-2xl p-5 border border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-black text-emerald-950 text-base">🃏 Lật Thẻ Trí Nhớ</h3>
+              <button onclick="initSelectedGame()" class="px-3 py-1.5 rounded-xl bg-white border border-emerald-200 text-xs font-bold text-emerald-800 hover:bg-emerald-100">Chơi ván mới</button>
+            </div>
+            ${done ? `
+              <div class="text-center py-8">
+                <div class="text-5xl mb-2">🎉</div>
+                <div class="text-xl font-black text-emerald-900">Xuất sắc! Bạn đã ghép hết các cặp!</div>
+              </div>
+            ` : `
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                ${cards.map((c, i) => {
+                  const show = c.matched || open.includes(i);
+                  return `
+                    <button onclick="window.__flipMem(${i})" class="h-24 rounded-2xl border-2 font-bold transition flex flex-col items-center justify-center p-2 text-center ${
+                      c.matched
+                        ? 'bg-emerald-100 border-emerald-400 text-emerald-900'
+                        : show
+                          ? 'bg-white border-emerald-500 text-emerald-950'
+                          : 'bg-emerald-600 border-emerald-700 text-white hover:bg-emerald-700'
+                    }">
+                      ${show ? `<span class="${c.isHanzi ? 'hanzi text-xl font-black' : 'text-xs font-bold'}">${c.text}</span>` : getPandaSVG({ size: 42 })}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      window.__flipMem = (idx) => {
+        if (lock || cards[idx].matched || open.includes(idx)) return;
+        open.push(idx);
+        draw();
+        if (open.length === 2) {
+          lock = true;
+          const [a, b] = open;
+          if (cards[a].pair === cards[b].pair) {
+            cards[a].matched = true;
+            cards[b].matched = true;
+            open = [];
+            lock = false;
+            addStars(3, 'Ghép đúng 1 cặp!');
+            draw();
+          } else {
+            setTimeout(() => {
+              open = [];
+              lock = false;
+              draw();
+            }, 650);
+          }
+        }
+      };
+
+      draw();
+    }
+
+    // =========================================================================
+    // 9. BOOTSTRAP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeaderUI();
+      renderMain();
+    });
+  </script>
+</body>
+</html>
